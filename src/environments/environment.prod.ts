@@ -1,4 +1,4 @@
-﻿export const environment = {
+export const environment = {
   production: true,
-  apiUrl: '',
+  apiUrl: 'https://fm-commerce-backend.onrender.com/api',
 };
