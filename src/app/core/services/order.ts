@@ -4,11 +4,12 @@ import type { Observable } from 'rxjs';
 import type { OrderRequest } from '../models/order-request';
 import type { OrderResponse } from '../models/order-response';
 import type { OrderStatus } from '../models/order-response';
+import { environment } from '../../../environments/environment';
 
 @Service()
 export class OrderService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/orders';
+  private readonly apiUrl = `${environment.apiUrl}/orders`;
 
   createOrder(request: OrderRequest): Observable<OrderResponse> {
     return this.http.post<OrderResponse>(this.apiUrl, request);

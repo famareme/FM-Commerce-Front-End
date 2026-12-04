@@ -5,6 +5,7 @@ import { jwtDecode } from 'jwt-decode';
 import type { AuthResponse } from '../models/auth-response';
 import type { LoginRequest } from '../models/login-request';
 import type { RegisterRequest } from '../models/register-request';
+import { environment } from '../../../environments/environment';
 
 interface JwtPayload {
   sub: string;
@@ -16,7 +17,7 @@ interface JwtPayload {
 export class AuthService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://localhost:8080/api/auth';
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
   private readonly storageKey = 'fm-commerce-token';
 
   private readonly tokenSignal = signal<string | null>(this.loadToken());

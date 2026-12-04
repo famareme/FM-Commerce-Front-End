@@ -2,6 +2,7 @@ import { Service, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs';
 import type { Product } from '../models/product';
+import { environment } from '../../../environments/environment';
 
 interface ProductApi {
   id: number;
@@ -22,7 +23,7 @@ export class ProductService {
   private readonly http = inject(HttpClient);
   private loaded = false;
 
-  private readonly apiUrl = 'http://localhost:8080/api/products';
+  private readonly apiUrl = `${environment.apiUrl}/products`;
 
   private readonly productImages: Record<number, string> = {
     1: '/images/laptop-dell.jpg',
