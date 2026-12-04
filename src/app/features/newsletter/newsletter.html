@@ -1,0 +1,27 @@
+<section class="newsletter-section">
+  <div class="newsletter-container">
+    <div class="newsletter-content">
+      <span class="newsletter-label">NEWSLETTER</span>
+
+      <h2>{{ 'NEWSLETTER.TITLE' | translate }}</h2>
+
+      <p>{{ 'NEWSLETTER.SUBTITLE' | translate }}</p>
+
+      <form class="newsletter-form">
+        <input
+          type="email"
+          name="email"
+          [placeholder]="'NEWSLETTER.EMAIL_PLACEHOLDER' | translate"
+          aria-label="Adresse courriel"
+          required
+        />
+
+        <button type="submit">
+          {{ 'NEWSLETTER.SUBSCRIBE' | translate }}
+        </button>
+      </form>
+
+      <small>{{ 'NEWSLETTER.PRIVACY' | translate }}</small>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,102 @@
+<section class="promotions-section">
+  <div class="promotion-carousel">
+    <div class="promotion-banner">
+      @if (currentSlide() === 0) {
+        <div class="promotion-banner-content">
+          <span class="promotion-badge">
+            {{ 'PROMOTIONS.BADGE' | translate }}
+          </span>
+
+          <h2>{{ 'PROMOTIONS.TITLE' | translate }}</h2>
+          <h3>{{ 'PROMOTIONS.TECH_TITLE' | translate }}</h3>
+          <p>{{ 'PROMOTIONS.TECH_DESCRIPTION' | translate }}</p>
+
+          <a
+            routerLink="/shop"
+            [queryParams]="{ category: 'electronics' }"
+            class="promotion-button"
+          >
+            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+          </a>
+        </div>
+
+        <div class="promotion-banner-image">
+          <img src="/images/earbuds.jpeg" alt="Écouteurs sans fil" />
+        </div>
+      }
+
+      @if (currentSlide() === 1) {
+        <div class="promotion-banner-content">
+          <span class="promotion-badge">
+            {{ 'PROMOTIONS.BADGE' | translate }}
+          </span>
+
+          <h2>{{ 'PROMOTIONS.TITLE' | translate }}</h2>
+          <h3>{{ 'PROMOTIONS.HOME_TITLE' | translate }}</h3>
+          <p>{{ 'PROMOTIONS.HOME_DESCRIPTION' | translate }}</p>
+
+          <a routerLink="/shop" [queryParams]="{ category: 'home-decor' }" class="promotion-button">
+            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+          </a>
+        </div>
+
+        <div class="promotion-banner-image">
+          <img src="/images/lamp.jpeg" alt="Lampe décorative" />
+        </div>
+      }
+
+      @if (currentSlide() === 2) {
+        <div class="promotion-banner-content">
+          <span class="promotion-badge">
+            {{ 'PROMOTIONS.BADGE' | translate }}
+          </span>
+
+          <h2>{{ 'PROMOTIONS.TITLE' | translate }}</h2>
+          <h3>{{ 'PROMOTIONS.FASHION_TITLE' | translate }}</h3>
+          <p>{{ 'PROMOTIONS.FASHION_DESCRIPTION' | translate }}</p>
+
+          <a routerLink="/shop" [queryParams]="{ category: 'fashion' }" class="promotion-button">
+            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+          </a>
+        </div>
+
+        <div class="promotion-banner-image">
+          <img src="/images/backpack.jpeg" alt="Sac à dos moderne" />
+        </div>
+      }
+    </div>
+
+    <div class="carousel-controls">
+      <button
+        type="button"
+        class="carousel-arrow"
+        aria-label="Bannière précédente"
+        (click)="previousSlide()"
+      >
+        ‹
+      </button>
+
+      <div class="carousel-indicators">
+        @for (slide of [0, 1, 2]; track slide) {
+          <button
+            type="button"
+            class="carousel-indicator"
+            [class.active]="currentSlide() === slide"
+            [attr.aria-label]="'Afficher la bannière ' + (slide + 1)"
+            [attr.aria-current]="currentSlide() === slide ? 'true' : null"
+            (click)="goToSlide(slide)"
+          ></button>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="carousel-arrow"
+        aria-label="Bannière suivante"
+        (click)="nextSlide()"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+</section>

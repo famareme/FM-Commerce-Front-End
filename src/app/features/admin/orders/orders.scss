@@ -1,0 +1,139 @@
+.admin-orders {
+  min-height: 70vh;
+  padding: 64px 24px 90px;
+  background: #f6f8fb;
+
+  &__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    margin-bottom: 36px;
+
+    h1 {
+      margin: 0 0 10px;
+      color: #142b45;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #64748b;
+      font-size: 1rem;
+    }
+  }
+
+  &__message {
+    padding: 32px;
+    color: #64748b;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+  }
+
+  &__error {
+    margin-bottom: 16px;
+    color: #dc2626;
+  }
+
+  &__table-wrapper {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgb(20 43 69 / 5%);
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+
+    th,
+    td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    th {
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #f8fafc;
+    }
+
+    td {
+      color: #334155;
+      font-size: 0.9rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    select {
+      min-width: 145px;
+      padding: 9px 32px 9px 12px;
+      color: #142b45;
+      font: inherit;
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid #dbe3ec;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #142b45;
+      }
+
+      &:disabled {
+        color: #94a3b8;
+        background: #f1f5f9;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__error + button {
+    padding: 10px 18px;
+    color: #fff;
+    font-weight: 600;
+    background: #142b45;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      background: #203d5c;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-orders {
+    padding: 40px 16px 64px;
+
+    &__header h1 {
+      font-size: 1.65rem;
+    }
+
+    &__table {
+      th,
+      td {
+        padding: 14px;
+      }
+    }
+  }
+}

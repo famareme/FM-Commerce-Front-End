@@ -1,0 +1,179 @@
+<section class="checkout-section">
+  <div class="checkout-container">
+    <header class="checkout-header">
+      <h1>{{ 'CHECKOUT.TITLE' | translate }}</h1>
+      <p>{{ 'CHECKOUT.SUBTITLE' | translate }}</p>
+    </header>
+
+    @if (orderSuccess()) {
+      <div class="checkout-success" role="status">
+        <h2>{{ 'CHECKOUT.SUCCESS_TITLE' | translate }}</h2>
+        <p>{{ 'CHECKOUT.SUCCESS_MESSAGE' | translate }}</p>
+        <p>
+          {{ 'CHECKOUT.ORDER_NUMBER' | translate }} :
+          <strong>{{ orderNumber() }}</strong>
+        </p>
+        <a routerLink="/shop">
+          {{ 'CART.CONTINUE_SHOPPING' | translate }}
+        </a>
+      </div>
+    } @else if (cartService.items().length > 0) {
+      <div class="checkout-content">
+        <form
+          class="checkout-form"
+          [formGroup]="checkoutForm"
+          (ngSubmit)="submitOrder()"
+          novalidate
+        >
+          <section class="form-section">
+            <h2>{{ 'CHECKOUT.PERSONAL_INFO' | translate }}</h2>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="firstName">{{ 'CHECKOUT.FIRST_NAME' | translate }}</label>
+                <input id="firstName" type="text" formControlName="firstName" />
+                @if (
+                  checkoutForm.controls.firstName.touched && checkoutForm.controls.firstName.invalid
+                ) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="lastName">{{ 'CHECKOUT.LAST_NAME' | translate }}</label>
+                <input id="lastName" type="text" formControlName="lastName" />
+                @if (
+                  checkoutForm.controls.lastName.touched && checkoutForm.controls.lastName.invalid
+                ) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="email">{{ 'CHECKOUT.EMAIL' | translate }}</label>
+                <input id="email" type="email" formControlName="email" />
+                @if (checkoutForm.controls.email.touched && checkoutForm.controls.email.invalid) {
+                  <small>
+                    @if (checkoutForm.controls.email.hasError('required')) {
+                      {{ 'CHECKOUT.REQUIRED' | translate }}
+                    } @else {
+                      {{ 'CHECKOUT.INVALID_EMAIL' | translate }}
+                    }
+                  </small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="phone">{{ 'CHECKOUT.PHONE' | translate }}</label>
+                <input id="phone" type="tel" formControlName="phone" />
+                @if (checkoutForm.controls.phone.touched && checkoutForm.controls.phone.invalid) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>{{ 'CHECKOUT.SHIPPING_INFO' | translate }}</h2>
+
+            <div class="form-grid">
+              <div class="form-field full-width">
+                <label for="address">{{ 'CHECKOUT.ADDRESS' | translate }}</label>
+                <input id="address" type="text" formControlName="address" />
+                @if (
+                  checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid
+                ) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="city">{{ 'CHECKOUT.CITY' | translate }}</label>
+                <input id="city" type="text" formControlName="city" />
+                @if (checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="province">{{ 'CHECKOUT.PROVINCE' | translate }}</label>
+                <input id="province" type="text" formControlName="province" />
+                @if (
+                  checkoutForm.controls.province.touched && checkoutForm.controls.province.invalid
+                ) {
+                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="postalCode">{{ 'CHECKOUT.POSTAL_CODE' | translate }}</label>
+                <input id="postalCode" type="text" formControlName="postalCode" />
+                @if (
+                  checkoutForm.controls.postalCode.touched &&
+                  checkoutForm.controls.postalCode.invalid
+                ) {
+                  <small>
+                    @if (checkoutForm.controls.postalCode.hasError('required')) {
+                      {{ 'CHECKOUT.REQUIRED' | translate }}
+                    } @else {
+                      {{ 'CHECKOUT.INVALID_POSTAL_CODE' | translate }}
+                    }
+                  </small>
+                }
+              </div>
+            </div>
+          </section>
+
+          @if (error()) {
+            <p class="checkout-error" role="alert">
+              {{ 'CHECKOUT.ORDER_ERROR' | translate }}
+            </p>
+          }
+
+          <button type="submit" class="place-order-button" [disabled]="loading()">
+            @if (loading()) {
+              {{ 'CHECKOUT.SUBMITTING' | translate }}
+            } @else {
+              {{ 'CHECKOUT.PLACE_ORDER' | translate }}
+            }
+          </button>
+        </form>
+
+        <aside class="checkout-summary">
+          <h2>{{ 'CHECKOUT.ORDER_SUMMARY' | translate }}</h2>
+
+          @for (item of cartService.items(); track item.product.id) {
+            <div class="checkout-item">
+              <img [src]="item.product.image" [alt]="item.product.name | translate" />
+
+              <div class="checkout-item-info">
+                <h3>{{ item.product.name | translate }}</h3>
+                <p>{{ 'CHECKOUT.QUANTITY' | translate }} : {{ item.quantity }}</p>
+              </div>
+
+              <strong> {{ item.product.price * item.quantity | number: '1.2-2' }} $ </strong>
+            </div>
+          }
+
+          <div class="checkout-total">
+            <span>{{ 'CART.SUBTOTAL' | translate }}</span>
+            <strong>{{ cartService.subtotal() | number: '1.2-2' }} $</strong>
+          </div>
+
+          <a routerLink="/cart" class="back-to-cart">
+            {{ 'CHECKOUT.BACK_TO_CART' | translate }}
+          </a>
+        </aside>
+      </div>
+    } @else {
+      <div class="checkout-empty">
+        <h2>{{ 'CART.EMPTY_TITLE' | translate }}</h2>
+        <p>{{ 'CART.EMPTY_MESSAGE' | translate }}</p>
+
+        <a routerLink="/shop">
+          {{ 'CART.CONTINUE_SHOPPING' | translate }}
+        </a>
+      </div>
+    }
+  </div>
+</section>

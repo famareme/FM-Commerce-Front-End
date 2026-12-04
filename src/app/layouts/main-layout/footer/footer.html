@@ -1,0 +1,114 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Présentation -->
+    <div class="footer-column footer-brand">
+      <a routerLink="/" class="footer-logo"> FM-Commerce </a>
+
+      <p>{{ 'FOOTER.DESCRIPTION' | translate }}</p>
+
+      <h4>{{ 'FOOTER.FOLLOW_US' | translate }}</h4>
+
+      <div class="footer-socials">
+        <a
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          f
+        </a>
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          ◎
+        </a>
+        <a
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          in
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-column">
+      <h3>{{ 'FOOTER.NAVIGATION' | translate }}</h3>
+
+      <ul>
+        <li>
+          <a routerLink="/">{{ 'FOOTER.HOME' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop">{{ 'FOOTER.SHOP' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/categories">{{ 'FOOTER.CATEGORIES' | translate }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop">{{ 'FOOTER.PROMOTIONS' | translate }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Catégories -->
+    <div class="footer-column">
+      <h3>{{ 'FOOTER.OUR_CATEGORIES' | translate }}</h3>
+
+      <ul>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'electronics' }">{{
+            'FOOTER.ELECTRONICS' | translate
+          }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'home-decor' }">{{
+            'FOOTER.HOME_DECOR' | translate
+          }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'fashion' }">{{
+            'FOOTER.FASHION' | translate
+          }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'beauty' }">{{
+            'FOOTER.BEAUTY' | translate
+          }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'sport' }">{{
+            'FOOTER.SPORT' | translate
+          }}</a>
+        </li>
+        <li>
+          <a routerLink="/shop" [queryParams]="{ category: 'accessories' }">{{
+            'FOOTER.ACCESSORIES' | translate
+          }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column footer-contact">
+      <h3>{{ 'FOOTER.CONTACT' | translate }}</h3>
+
+      <p>{{ 'FOOTER.CONTACT_TEXT' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <p>© {{ currentYear }} FM-Commerce. {{ 'FOOTER.RIGHTS' | translate }}</p>
+
+    <div class="footer-legal">
+      <a routerLink="/privacy">{{ 'FOOTER.PRIVACY' | translate }}</a>
+      <a routerLink="/terms">{{ 'FOOTER.TERMS' | translate }}</a>
+    </div>
+  </div>
+</footer>

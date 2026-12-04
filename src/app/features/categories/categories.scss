@@ -1,0 +1,152 @@
+
+:host {
+  display: block;
+}
+
+.categories-section {
+  padding: 80px 24px;
+  background: #ffffff;
+}
+
+.categories-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.categories-header {
+  margin-bottom: 40px;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 14px;
+    color: #142b45;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin: 0;
+    color: #718096;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px;
+  border: 1px solid #edf1f5;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(22, 184, 166, 0.5);
+    box-shadow: 0 14px 35px rgba(20, 43, 69, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #16b8a6;
+    outline-offset: 4px;
+  }
+
+  h3 {
+    margin: 18px 0 0;
+    color: #263445;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1.5 / 1;
+  border-radius: 12px;
+
+  span {
+    color: #142b45;
+    font-size: 30px;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+
+  &.electronics {
+    background: #e8f0fa;
+  }
+
+  &.home-decor {
+    background: #f5eee6;
+  }
+
+  &.fashion {
+    background: #f5eaf0;
+  }
+
+  &.beauty {
+    background: #f8edf0;
+  }
+
+  &.sport {
+    background: #e8f4ed;
+  }
+
+  &.accessories {
+    background: #e9f3f4;
+  }
+}
+
+@media (max-width: 900px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .categories-section {
+    padding: 56px 18px;
+  }
+
+  .categories-header {
+    margin-bottom: 28px;
+  }
+
+  .categories-grid {
+    gap: 14px;
+  }
+
+  .category-card {
+    padding: 20px 12px;
+
+    h3 {
+      font-size: 15px;
+    }
+  }
+
+  .category-icon {
+    max-width: 150px;
+
+    span {
+      font-size: 25px;
+    }
+  }
+}

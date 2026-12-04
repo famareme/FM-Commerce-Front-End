@@ -1,0 +1,46 @@
+<section class="products-section">
+  <div class="products-container">
+    <div class="products-header">
+      <div>
+        <h2>{{ 'PRODUCTS.TITLE' | translate }}</h2>
+        <p>{{ 'PRODUCTS.SUBTITLE' | translate }}</p>
+      </div>
+
+      <a routerLink="/shop" class="view-all-link">
+        {{ 'PRODUCTS.VIEW_ALL' | translate }}
+      </a>
+    </div>
+
+    @if (products().length > 0) {
+      <div class="products-grid">
+        @for (product of products(); track product.id) {
+          <article class="product-card">
+            <div class="product-image">
+              <img [src]="product.image" [alt]="product.name | translate" />
+
+              @if (product.featured) {
+                <span class="product-badge">
+                  {{ 'PRODUCTS.FEATURED' | translate }}
+                </span>
+              }
+            </div>
+
+            <div class="product-info">
+              <h3>{{ product.name | translate }}</h3>
+
+              <p class="product-price">{{ product.price | number: '1.2-2' }} $</p>
+
+              <button type="button" class="add-to-cart">
+                {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else if (productService.loading()) {
+      <p>{{ 'SHOP.LOADING' | translate }}</p>
+    } @else {
+      <p>{{ 'SHOP.NO_PRODUCTS' | translate }}</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,200 @@
+<section class="shop-section">
+  <div class="shop-container">
+    <!-- En-tête de la boutique -->
+    <header class="shop-header">
+      <div>
+        <h1>{{ 'SHOP.TITLE' | translate }}</h1>
+        <p>{{ 'SHOP.SUBTITLE' | translate }}</p>
+      </div>
+
+      <span class="product-count">
+        {{ filteredProducts().length }} {{ 'SHOP.PRODUCT_COUNT' | translate }}
+      </span>
+    </header>
+
+    <!-- Barre de recherche -->
+    <div class="shop-toolbar">
+      <div class="shop-search">
+        <input
+          type="search"
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+          [placeholder]="'SHOP.SEARCH_PLACEHOLDER' | translate"
+          aria-label="Rechercher un produit"
+        />
+      </div>
+
+      <div class="shop-sort">
+        <label for="sort">{{ 'SHOP.SORT_BY' | translate }}</label>
+        <select
+          id="sort"
+          [value]="sortOption()"
+          (change)="sortOption.set($any($event.target).value)"
+        >
+          <option value="featured">{{ 'SHOP.SORT_FEATURED' | translate }}</option>
+          <option value="price-asc">{{ 'SHOP.SORT_PRICE_ASC' | translate }}</option>
+          <option value="price-desc">{{ 'SHOP.SORT_PRICE_DESC' | translate }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Catalogue -->
+    <div class="shop-content">
+      <!-- Filtres -->
+      <aside class="shop-sidebar">
+        <h2>{{ 'SHOP.FILTERS' | translate }}</h2>
+
+        <div class="filter-group">
+          <h3>{{ 'SHOP.CATEGORY' | translate }}</h3>
+
+          <ul>
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'all'"
+                (click)="selectedCategory.set('all')"
+              >
+                {{ 'SHOP.ALL_CATEGORIES' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'electronics'"
+                (click)="selectedCategory.set('electronics')"
+              >
+                {{ 'CATEGORIES.ELECTRONICS' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'home-decor'"
+                (click)="selectedCategory.set('home-decor')"
+              >
+                {{ 'CATEGORIES.HOME_DECOR' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'fashion'"
+                (click)="selectedCategory.set('fashion')"
+              >
+                {{ 'CATEGORIES.FASHION' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'beauty'"
+                (click)="selectedCategory.set('beauty')"
+              >
+                {{ 'CATEGORIES.BEAUTY' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'sport'"
+                (click)="selectedCategory.set('sport')"
+              >
+                {{ 'CATEGORIES.SPORT' | translate }}
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                [class.active]="selectedCategory() === 'accessories'"
+                (click)="selectedCategory.set('accessories')"
+              >
+                {{ 'CATEGORIES.ACCESSORIES' | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button type="button" class="clear-filters" (click)="clearFilters()">
+          {{ 'SHOP.CLEAR_FILTERS' | translate }}
+        </button>
+      </aside>
+
+      <!-- Produits -->
+      <div class="shop-products">
+        @if (loading()) {
+          <p class="no-products">
+            {{ 'SHOP.LOADING' | translate }}
+          </p>
+        } @else if (error()) {
+          <div class="no-products">
+            <p>{{ 'SHOP.LOAD_ERROR' | translate }}</p>
+
+            <button type="button" class="clear-filters" (click)="retryProducts()">
+              {{ 'SHOP.RETRY' | translate }}
+            </button>
+          </div>
+        } @else if (filteredProducts().length > 0) {
+          <div class="shop-products-grid">
+            @for (product of filteredProducts(); track product.id) {
+              <article class="shop-product-card">
+                <div class="product-image">
+                  <img [src]="product.image" [alt]="product.name | translate" />
+
+                  @if (product.featured) {
+                    <span class="product-badge">
+                      {{ 'PRODUCTS.FEATURED' | translate }}
+                    </span>
+                  }
+                </div>
+
+                <div class="product-info">
+                  <h3>{{ product.name | translate }}</h3>
+
+                  <p class="product-description">
+                    {{ product.description | translate }}
+                  </p>
+
+                  <p class="product-category">
+                    {{
+                      'CATEGORIES.' + product.category.replace('-', '_').toUpperCase() | translate
+                    }}
+                  </p>
+
+                  <p class="product-price">{{ product.price | number: '1.2-2' }} $</p>
+
+                  @if (product.stockQuantity > 0) {
+                    <p class="stock-status in-stock">
+                      {{ 'SHOP.IN_STOCK' | translate }} ({{ product.stockQuantity }})
+                    </p>
+                  } @else {
+                    <p class="stock-status out-of-stock">
+                      {{ 'SHOP.OUT_OF_STOCK' | translate }}
+                    </p>
+                  }
+
+                  <button
+                    type="button"
+                    class="add-to-cart"
+                    [disabled]="product.stockQuantity <= 0"
+                    (click)="addToCart(product)"
+                  >
+                    {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="no-products">
+            {{ 'SHOP.NO_PRODUCTS' | translate }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,137 @@
+<section class="order-detail-section">
+  <div class="order-detail-container">
+    <a routerLink="/account" class="back-link"> ← {{ 'ACCOUNT.DETAIL.BACK' | translate }} </a>
+
+    @if (loading()) {
+      <div class="detail-card">
+        <p class="status-message">{{ 'ACCOUNT.DETAIL.LOADING' | translate }}</p>
+      </div>
+    } @else if (error()) {
+      <div class="detail-card">
+        <p class="error-message">{{ 'ACCOUNT.DETAIL.ERROR' | translate }}</p>
+      </div>
+    } @else if (notFound()) {
+      <div class="detail-card">
+        <h2>{{ 'ACCOUNT.DETAIL.NOT_FOUND' | translate }}</h2>
+        <a routerLink="/account" class="back-button">
+          {{ 'ACCOUNT.DETAIL.BACK' | translate }}
+        </a>
+      </div>
+    } @else if (order(); as currentOrder) {
+      <header class="detail-header">
+        <span class="section-label">FM-COMMERCE</span>
+        <h1>{{ 'ACCOUNT.DETAIL.TITLE' | translate }} #{{ currentOrder.id }}</h1>
+
+        <div class="order-summary-meta">
+          <span class="order-status">
+            {{ 'ACCOUNT.STATUS.' + currentOrder.status | translate }}
+          </span>
+
+          <span>
+            {{
+              currentOrder.orderDate
+                | date
+                  : 'mediumDate'
+                  : undefined
+                  : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+            }}
+          </span>
+        </div>
+        @if (currentOrder.status === 'PENDING' || currentOrder.status === 'CONFIRMED') {
+          <button
+            type="button"
+            class="cancel-order-button"
+            [disabled]="cancelling()"
+            (click)="cancelOrder()"
+          >
+            @if (cancelling()) {
+              {{ 'ACCOUNT.ORDERS.CANCELLING' | translate }}
+            } @else {
+              {{ 'ACCOUNT.ORDERS.CANCEL' | translate }}
+            }
+          </button>
+        }
+
+        @if (cancelError()) {
+          <p class="error-message">
+            {{ 'ACCOUNT.ORDERS.CANCEL_ERROR' | translate }}
+          </p>
+        }
+      </header>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          <section class="detail-card">
+            <h2>{{ 'ACCOUNT.DETAIL.ITEMS_TITLE' | translate }}</h2>
+
+            <div class="detail-items">
+              @for (item of currentOrder.items; track item.productId) {
+                <article class="detail-item">
+                  <div class="item-info">
+                    <h3>{{ item.productName }}</h3>
+                    <p>
+                      {{ 'ACCOUNT.DETAIL.QUANTITY' | translate }} :
+                      {{ item.quantity }}
+                    </p>
+                    <p>
+                      {{ 'ACCOUNT.DETAIL.UNIT_PRICE' | translate }} :
+                      {{
+                        item.unitPrice
+                          | currency
+                            : 'CAD'
+                            : 'symbol-narrow'
+                            : '1.2-2'
+                            : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                      }}
+                    </p>
+                  </div>
+
+                  <strong>
+                    {{
+                      item.subtotal
+                        | currency
+                          : 'CAD'
+                          : 'symbol-narrow'
+                          : '1.2-2'
+                          : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                    }}
+                  </strong>
+                </article>
+              }
+            </div>
+
+            <div class="detail-total">
+              <span>{{ 'ACCOUNT.DETAIL.TOTAL' | translate }}</span>
+              <strong>
+                {{
+                  currentOrder.totalAmount
+                    | currency
+                      : 'CAD'
+                      : 'symbol-narrow'
+                      : '1.2-2'
+                      : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                }}
+              </strong>
+            </div>
+          </section>
+        </div>
+
+        <aside class="detail-sidebar">
+          <section class="detail-card">
+            <h2>{{ 'ACCOUNT.DETAIL.CUSTOMER_TITLE' | translate }}</h2>
+            <p>{{ currentOrder.firstName }} {{ currentOrder.lastName }}</p>
+            <p>{{ currentOrder.email }}</p>
+            <p>{{ currentOrder.phone }}</p>
+          </section>
+
+          <section class="detail-card">
+            <h2>{{ 'ACCOUNT.DETAIL.SHIPPING_TITLE' | translate }}</h2>
+            <p>{{ currentOrder.shippingAddress }}</p>
+            <p>{{ currentOrder.city }}, {{ currentOrder.province }}</p>
+            <p>{{ currentOrder.postalCode }}</p>
+          </section>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

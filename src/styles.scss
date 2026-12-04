@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Identité visuelle FM-Commerce
+  --fm-primary: #142B45;
+  --fm-secondary: #16B8A6;
+  --fm-background: #F7F9FC;
+  --fm-surface: #FFFFFF;
+  --fm-text: #263445;
+  --fm-muted: #718096;
+
+  // Personnalisation des couleurs Material 3
+  --mat-sys-primary: #142B45;
+  --mat-sys-on-primary: #FFFFFF;
+  --mat-sys-primary-container: #DCE6F0;
+  --mat-sys-on-primary-container: #142B45;
+
+  --mat-sys-tertiary: #16B8A6;
+  --mat-sys-on-tertiary: #FFFFFF;
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--fm-background);
+  color: var(--fm-text);
+  font-family: Roboto, Arial, sans-serif;
+  margin: 0;
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

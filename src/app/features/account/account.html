@@ -1,0 +1,155 @@
+<section class="account-section">
+  <div class="account-container">
+    <header class="account-header">
+      <span class="section-label">FM-COMMERCE</span>
+      <h1>{{ 'ACCOUNT.TITLE' | translate }}</h1>
+      <p>{{ 'ACCOUNT.SUBTITLE' | translate }}</p>
+    </header>
+
+    <!-- Customer profile -->
+    <section class="account-card profile-card">
+      <div class="card-heading">
+        <h2>{{ 'ACCOUNT.PROFILE.TITLE' | translate }}</h2>
+      </div>
+
+      @if (loadingProfile()) {
+        <p class="status-message">{{ 'ACCOUNT.PROFILE.LOADING' | translate }}</p>
+      } @else if (profileError()) {
+        <p class="error-message">{{ 'ACCOUNT.PROFILE.ERROR' | translate }}</p>
+      } @else if (profile(); as user) {
+        <div class="profile-details">
+          <div class="profile-avatar">
+            {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+          </div>
+
+          <div class="profile-info">
+            <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+      }
+    </section>
+
+    <!-- Order history -->
+    <section class="orders-section">
+      <div class="section-heading">
+        <div>
+          <h2>{{ 'ACCOUNT.ORDERS.TITLE' | translate }}</h2>
+          <p>{{ 'ACCOUNT.ORDERS.SUBTITLE' | translate }}</p>
+        </div>
+
+        @if (!loadingOrders()) {
+          <span class="orders-count">
+            {{ orders().length }}
+          </span>
+        }
+      </div>
+
+      @if (loadingOrders()) {
+        <div class="account-card">
+          <p class="status-message">{{ 'ACCOUNT.ORDERS.LOADING' | translate }}</p>
+        </div>
+      } @else if (ordersError()) {
+        <div class="account-card">
+          <p class="error-message">{{ 'ACCOUNT.ORDERS.ERROR' | translate }}</p>
+        </div>
+      } @else if (orders().length === 0) {
+        <div class="account-card empty-orders">
+          <h3>{{ 'ACCOUNT.ORDERS.EMPTY_TITLE' | translate }}</h3>
+          <p>{{ 'ACCOUNT.ORDERS.EMPTY_DESCRIPTION' | translate }}</p>
+          <a routerLink="/shop" class="shop-link">
+            {{ 'ACCOUNT.ORDERS.SHOP' | translate }}
+          </a>
+        </div>
+      } @else {
+        <div class="orders-list">
+          @for (order of orders(); track order.id) {
+            <article class="account-card order-card">
+              <div class="order-header">
+                <div>
+                  <span class="order-label">{{ 'ACCOUNT.ORDERS.ORDER_NUMBER' | translate }}</span>
+                  <h3>#{{ order.id }}</h3>
+                </div>
+
+                <span class="order-status">
+                  {{ 'ACCOUNT.STATUS.' + order.status | translate }}
+                </span>
+              </div>
+
+              <div class="order-meta">
+                <div>
+                  <span>{{ 'ACCOUNT.ORDERS.DATE' | translate }}</span>
+                  <strong>
+                    {{
+                      order.orderDate
+                        | date
+                          : 'mediumDate'
+                          : undefined
+                          : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                    }}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>{{ 'ACCOUNT.ORDERS.TOTAL' | translate }}</span>
+                  <strong>
+                    {{
+                      order.totalAmount
+                        | currency
+                          : 'CAD'
+                          : 'symbol-narrow'
+                          : '1.2-2'
+                          : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                    }}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="order-items">
+                @for (item of order.items; track item.productId) {
+                  <div class="order-item">
+                    <span>{{ item.productName }} × {{ item.quantity }}</span>
+                    <strong>
+                      {{
+                        item.subtotal
+                          | currency
+                            : 'CAD'
+                            : 'symbol-narrow'
+                            : '1.2-2'
+                            : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                      }}
+                    </strong>
+                  </div>
+                }
+              </div>
+
+              <a [routerLink]="['/account/orders', order.id]" class="order-detail-link">
+                {{ 'ACCOUNT.ORDERS.VIEW_DETAILS' | translate }}
+              </a>
+
+              @if (order.status === 'PENDING' || order.status === 'CONFIRMED') {
+                <button
+                  type="button"
+                  class="cancel-order-button"
+                  [disabled]="cancellingOrderId() === order.id"
+                  (click)="cancelOrder(order.id)"
+                >
+                  @if (cancellingOrderId() === order.id) {
+                    {{ 'ACCOUNT.ORDERS.CANCELLING' | translate }}
+                  } @else {
+                    {{ 'ACCOUNT.ORDERS.CANCEL' | translate }}
+                  }
+                </button>
+              }
+              @if (cancelOrderError()) {
+                <p class="error-message">
+                  {{ 'ACCOUNT.ORDERS.CANCEL_ERROR' | translate }}
+                </p>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</section>

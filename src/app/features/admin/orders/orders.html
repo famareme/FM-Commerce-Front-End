@@ -1,0 +1,65 @@
+<section class="admin-orders">
+  <div class="admin-orders__container">
+    <header class="admin-orders__header">
+      <h1>{{ 'ADMIN.ORDERS.TITLE' | translate }}</h1>
+      <p>{{ 'ADMIN.ORDERS.SUBTITLE' | translate }}</p>
+    </header>
+
+    @if (isLoading()) {
+      <p class="admin-orders__message">
+        {{ 'ADMIN.ORDERS.LOADING' | translate }}
+      </p>
+    } @else if (errorMessage()) {
+      <p class="admin-orders__error">
+        {{ errorMessage() | translate }}
+      </p>
+      <button type="button" (click)="loadOrders()">
+        {{ 'ADMIN.ORDERS.RETRY' | translate }}
+      </button>
+    } @else if (orders().length === 0) {
+      <p class="admin-orders__message">
+        {{ 'ADMIN.ORDERS.EMPTY' | translate }}
+      </p>
+    } @else {
+      <div class="admin-orders__table-wrapper">
+        <table class="admin-orders__table">
+          <thead>
+            <tr>
+              <th>{{ 'ADMIN.ORDERS.NUMBER' | translate }}</th>
+              <th>{{ 'ADMIN.ORDERS.CUSTOMER' | translate }}</th>
+              <th>{{ 'ADMIN.ORDERS.DATE' | translate }}</th>
+              <th>{{ 'ADMIN.ORDERS.ITEMS' | translate }}</th>
+              <th>{{ 'ADMIN.ORDERS.TOTAL' | translate }}</th>
+              <th>{{ 'ADMIN.ORDERS.STATUS' | translate }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (order of orders(); track order.id) {
+              <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.firstName }} {{ order.lastName }}</td>
+                <td>{{ order.orderDate | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ order.items.length }}</td>
+                <td>{{ order.totalAmount | currency: 'CAD' }}</td>
+                <td>
+                  <select
+                    [value]="order.status"
+                    (change)="updateStatus(order.id, $any($event.target).value)"
+                    [disabled]="order.status === 'DELIVERED' || order.status === 'CANCELLED'"
+                  >
+                    @for (status of getAvailableStatuses(order.status); track status) {
+                      <option [value]="status">
+                        {{ 'ADMIN.ORDERS.STATUS_' + status | translate }}
+                      </option>
+                    }
+                  </select>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

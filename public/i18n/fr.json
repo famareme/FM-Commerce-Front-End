@@ -1,0 +1,304 @@
+{
+  "HEADER": {
+    "HOME": "Accueil",
+    "SHOP": "Boutique",
+    "CATEGORIES": "Catégories",
+    "PROMOTIONS": "Promotions",
+    "SEARCH_PLACEHOLDER": "Rechercher un produit...",
+    "MY_ACCOUNT": "Mon compte",
+    "CART": "Panier",
+    "SEARCH": "Rechercher",
+    "LOGOUT": "Déconnexion",
+    "REGISTER": "Créer un compte",
+    "ADMIN": "Administration"
+  },
+
+  "HOME": {
+    "HERO": {
+      "BADGE": "Bienvenue dans votre univers shopping",
+      "TITLE": "Tout ce que vous aimez, au même endroit.",
+      "DESCRIPTION": "Découvrez une sélection de produits pour votre quotidien : technologie, maison, mode, beauté et bien plus encore.",
+      "SHOP_NOW": "Découvrir la boutique",
+      "EXPLORE": "Explorer les catégories",
+      "TRUST": "Une expérience shopping simple, pratique et accessible."
+    }
+  },
+
+  "CATEGORIES": {
+    "TITLE": "Explorez nos catégories",
+    "SUBTITLE": "Découvrez une sélection de produits pour tous vos besoins.",
+    "ELECTRONICS": "Électronique",
+    "HOME_DECOR": "Maison et décoration",
+    "FASHION": "Mode",
+    "BEAUTY": "Beauté",
+    "SPORT": "Sport",
+    "ACCESSORIES": "Accessoires"
+  },
+
+  "PRODUCTS": {
+    "TITLE": "Nos produits populaires",
+    "SUBTITLE": "Découvrez une sélection de produits appréciés par nos clients.",
+    "VIEW_ALL": "Voir tous les produits",
+    "ADD_TO_CART": "Ajouter au panier",
+    "VIEW_DETAILS": "Voir les détails",
+    "FEATURED": "Populaire",
+    "OUT_OF_STOCK": "Indisponible",
+
+    "ITEM_1": {
+      "NAME": "Écouteurs sans fil",
+      "DESCRIPTION": "Écouteurs sans fil avec boîtier de recharge."
+    },
+    "ITEM_2": {
+      "NAME": "Lampe décorative",
+      "DESCRIPTION": "Lampe décorative au design moderne."
+    },
+    "ITEM_3": {
+      "NAME": "Sac à dos moderne",
+      "DESCRIPTION": "Sac à dos moderne et pratique."
+    },
+    "ITEM_4": {
+      "NAME": "Montre connectée",
+      "DESCRIPTION": "Montre connectée au design moderne."
+    }
+  },
+
+  "PROMOTIONS": {
+    "TITLE": "Nos offres du moment",
+    "SUBTITLE": "Profitez de nos sélections et découvrez nos offres spéciales.",
+    "TECH_TITLE": "Offres technologie",
+    "TECH_DESCRIPTION": "Découvrez nos offres sur les écouteurs, accessoires et produits connectés.",
+    "HOME_TITLE": "Maison et décoration",
+    "HOME_DESCRIPTION": "Donnez une nouvelle touche à votre intérieur grâce à nos sélections.",
+    "FASHION_TITLE": "Mode et accessoires",
+    "FASHION_DESCRIPTION": "Découvrez nos sélections mode à prix avantageux.",
+    "DISCOVER": "Découvrir les offres",
+    "BADGE": "Offre spéciale"
+  },
+
+  "STORE_BENEFITS": {
+    "TITLE": "Pourquoi choisir notre boutique ?",
+    "SUBTITLE": "Nous mettons tout en œuvre pour vous offrir une expérience shopping agréable et fiable.",
+    "DELIVERY_TITLE": "Livraison pratique",
+    "DELIVERY_DESCRIPTION": "Recevez vos commandes facilement, directement chez vous.",
+    "PAYMENT_TITLE": "Paiement sécurisé",
+    "PAYMENT_DESCRIPTION": "Effectuez vos achats en toute confiance grâce à un paiement sécurisé.",
+    "QUALITY_TITLE": "Produits sélectionnés",
+    "QUALITY_DESCRIPTION": "Découvrez une sélection de produits adaptés à vos besoins.",
+    "SUPPORT_TITLE": "Service client",
+    "SUPPORT_DESCRIPTION": "Nous sommes là pour vous accompagner et répondre à vos questions."
+  },
+
+  "NEWSLETTER": {
+    "TITLE": "Restez informé de nos nouveautés !",
+    "SUBTITLE": "Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, conseils et offres exclusives.",
+    "EMAIL_PLACEHOLDER": "Votre adresse courriel",
+    "SUBSCRIBE": "S'inscrire",
+    "PRIVACY": "En vous inscrivant, vous acceptez de recevoir nos communications. Vous pourrez vous désabonner à tout moment."
+  },
+
+  "FOOTER": {
+    "DESCRIPTION": "Découvrez une sélection de produits pour simplifier et enrichir votre quotidien.",
+    "NAVIGATION": "Navigation",
+    "HOME": "Accueil",
+    "SHOP": "Boutique",
+    "CATEGORIES": "Catégories",
+    "PROMOTIONS": "Promotions",
+    "OUR_CATEGORIES": "Nos catégories",
+    "ELECTRONICS": "Électronique",
+    "HOME_DECOR": "Maison et décoration",
+    "FASHION": "Mode",
+    "BEAUTY": "Beauté",
+    "SPORT": "Sport",
+    "ACCESSORIES": "Accessoires",
+    "CONTACT": "Contact",
+    "CONTACT_TEXT": "Une question ou besoin d'assistance ? Nous sommes là pour vous aider.",
+    "FOLLOW_US": "Suivez-nous",
+    "RIGHTS": "Tous droits réservés.",
+    "PRIVACY": "Politique de confidentialité",
+    "TERMS": "Conditions d'utilisation"
+  },
+  "SHOP": {
+    "TITLE": "Notre boutique",
+    "SUBTITLE": "Explorez notre sélection de produits et trouvez ce dont vous avez besoin.",
+    "SEARCH_PLACEHOLDER": "Rechercher dans la boutique...",
+    "ALL_CATEGORIES": "Toutes les catégories",
+    "FILTERS": "Filtres",
+    "CATEGORY": "Catégorie",
+    "SORT_BY": "Trier par",
+    "SORT_FEATURED": "En vedette",
+    "SORT_PRICE_ASC": "Prix : croissant",
+    "SORT_PRICE_DESC": "Prix : décroissant",
+    "PRODUCT_COUNT": "produits",
+    "NO_PRODUCTS": "Aucun produit trouvé.",
+    "CLEAR_FILTERS": "Effacer les filtres",
+    "LOADING": "Chargement des produits...",
+    "LOAD_ERROR": "Impossible de charger les produits. Vérifiez votre connexion et réessayez.",
+    "RETRY": "Réessayer",
+    "IN_STOCK": "En stock",
+    "OUT_OF_STOCK": "Rupture de stock"
+  },
+  "CART": {
+    "TITLE": "Mon panier",
+    "SUBTITLE": "Retrouvez les articles que vous souhaitez acheter.",
+    "ITEMS": "articles",
+    "DECREASE": "Diminuer la quantité",
+    "INCREASE": "Augmenter la quantité",
+    "REMOVE": "Supprimer",
+    "SUMMARY": "Récapitulatif de la commande",
+    "SUBTOTAL": "Sous-total",
+    "CHECKOUT": "Passer à la commande",
+    "CLEAR": "Vider le panier",
+    "EMPTY_TITLE": "Votre panier est vide",
+    "EMPTY_MESSAGE": "Découvrez nos produits et ajoutez vos articles préférés à votre panier.",
+    "CONTINUE_SHOPPING": "Continuer mes achats"
+  },
+
+  "CHECKOUT": {
+    "TITLE": "Finaliser ma commande",
+    "SUBTITLE": "Veuillez renseigner vos coordonnées et votre adresse de livraison.",
+    "PERSONAL_INFO": "Informations personnelles",
+    "FIRST_NAME": "Prénom",
+    "LAST_NAME": "Nom",
+    "EMAIL": "Adresse e-mail",
+    "PHONE": "Téléphone",
+    "SHIPPING_INFO": "Adresse de livraison",
+    "ADDRESS": "Adresse complète",
+    "CITY": "Ville",
+    "PROVINCE": "Province",
+    "POSTAL_CODE": "Code postal",
+    "REQUIRED": "Ce champ est obligatoire.",
+    "INVALID_EMAIL": "Veuillez saisir une adresse e-mail valide.",
+    "INVALID_POSTAL_CODE": "Veuillez saisir un code postal canadien valide.",
+    "PLACE_ORDER": "Confirmer ma commande",
+    "ORDER_SUMMARY": "Récapitulatif de la commande",
+    "QUANTITY": "Quantité",
+    "BACK_TO_CART": "Retour au panier",
+    "SUBMITTING": "Envoi de la commande en cours...",
+    "ORDER_ERROR": "Une erreur est survenue lors de l'enregistrement de votre commande. Vérifiez vos informations et réessayez.",
+    "SUCCESS_TITLE": "Commande confirmée !",
+    "SUCCESS_MESSAGE": "Votre commande a été enregistrée avec succès.",
+    "ORDER_NUMBER": "Numéro de commande"
+  },
+
+  "AUTH": {
+    "EMAIL": "Adresse e-mail",
+    "PASSWORD": "Mot de passe",
+    "FIRST_NAME": "Prénom",
+    "LAST_NAME": "Nom",
+    "REQUIRED": "Ce champ est obligatoire.",
+    "INVALID_EMAIL": "Veuillez saisir une adresse e-mail valide.",
+    "PASSWORD_LENGTH": "Le mot de passe doit contenir entre 8 et 72 caractères.",
+    "LOGIN": {
+      "TITLE": "Connexion",
+      "SUBTITLE": "Connectez-vous à votre compte FM-Commerce.",
+      "SUBMIT": "Se connecter",
+      "LOADING": "Connexion en cours...",
+      "ERROR": "Adresse e-mail ou mot de passe incorrect.",
+      "NO_ACCOUNT": "Vous n'avez pas encore de compte ?",
+      "REGISTER_LINK": "Créer un compte",
+      "FORGOT_PASSWORD": "Mot de passe oublié ?"
+    },
+    "REGISTER": {
+      "TITLE": "Créer un compte",
+      "SUBTITLE": "Rejoignez FM-Commerce et profitez de votre expérience shopping.",
+      "SUBMIT": "Créer mon compte",
+      "LOADING": "Création du compte en cours...",
+      "ERROR": "Impossible de créer votre compte. Vérifiez vos informations ou essayez avec une autre adresse e-mail.",
+      "HAVE_ACCOUNT": "Vous avez déjà un compte ?",
+      "LOGIN_LINK": "Se connecter"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "Mot de passe oublié",
+      "SUBTITLE": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
+      "SUBMIT": "Envoyer le lien",
+      "LOADING": "Envoi en cours...",
+      "SUCCESS": "Si un compte correspond à cette adresse e-mail, un lien de réinitialisation vous sera envoyé.",
+      "ERROR": "Une erreur est survenue. Veuillez réessayer.",
+      "BACK_TO_LOGIN": "Retour à la connexion"
+    },
+    "RESET_PASSWORD": {
+      "TITLE": "Réinitialiser le mot de passe",
+      "SUBTITLE": "Choisissez un nouveau mot de passe sécurisé.",
+      "NEW_PASSWORD": "Nouveau mot de passe",
+      "CONFIRM_PASSWORD": "Confirmer le nouveau mot de passe",
+      "PASSWORD_LENGTH": "Le mot de passe doit contenir entre 8 et 100 caractères.",
+      "PASSWORD_MISMATCH": "Les mots de passe ne correspondent pas.",
+      "SUBMIT": "Réinitialiser mon mot de passe",
+      "LOADING": "Réinitialisation en cours...",
+      "SUCCESS": "Votre mot de passe a été réinitialisé avec succès. Vous pouvez maintenant vous connecter.",
+      "ERROR": "Le lien de réinitialisation est invalide ou expiré. Veuillez demander un nouveau lien.",
+      "INVALID_LINK": "Le lien de réinitialisation est manquant ou invalide.",
+      "BACK_TO_LOGIN": "Retour à la connexion"
+    }
+  },
+
+  "ACCOUNT": {
+    "TITLE": "Mon compte",
+    "SUBTITLE": "Gérez vos informations personnelles et consultez vos commandes.",
+    "PROFILE": {
+      "TITLE": "Mes informations personnelles",
+      "LOADING": "Chargement de votre profil...",
+      "ERROR": "Impossible de charger votre profil."
+    },
+    "ORDERS": {
+      "TITLE": "Historique de mes commandes",
+      "SUBTITLE": "Retrouvez toutes vos commandes précédentes.",
+      "LOADING": "Chargement de vos commandes...",
+      "ERROR": "Impossible de charger votre historique de commandes.",
+      "EMPTY_TITLE": "Aucune commande pour le moment",
+      "EMPTY_DESCRIPTION": "Vous n'avez pas encore passé de commande. Découvrez notre boutique !",
+      "SHOP": "Découvrir la boutique",
+      "ORDER_NUMBER": "Commande",
+      "DATE": "Date de commande",
+      "TOTAL": "Montant total",
+      "VIEW_DETAILS": "Voir les détails",
+      "CANCEL": "Annuler la commande",
+      "CANCELLING": "Annulation en cours...",
+      "CANCEL_ERROR": "Impossible d'annuler cette commande. Veuillez réessayer."
+    },
+    "STATUS": {
+      "PENDING": "En attente",
+      "CONFIRMED": "Confirmée",
+      "PROCESSING": "En préparation",
+      "SHIPPED": "Expédiée",
+      "DELIVERED": "Livrée",
+      "CANCELLED": "Annulée"
+    },
+    "DETAIL": {
+      "TITLE": "Détail de la commande",
+      "BACK": "Retour à mon compte",
+      "LOADING": "Chargement des détails de la commande...",
+      "ERROR": "Impossible de charger les détails de cette commande.",
+      "NOT_FOUND": "Commande introuvable.",
+      "ITEMS_TITLE": "Articles commandés",
+      "QUANTITY": "Quantité",
+      "UNIT_PRICE": "Prix unitaire",
+      "TOTAL": "Total de la commande",
+      "CUSTOMER_TITLE": "Informations du client",
+      "SHIPPING_TITLE": "Adresse de livraison"
+    }
+  },
+  "ADMIN": {
+    "ORDERS": {
+      "TITLE": "Gestion des commandes",
+      "SUBTITLE": "Consultez et gérez toutes les commandes des clients.",
+      "LOADING": "Chargement des commandes...",
+      "LOAD_ERROR": "Impossible de charger les commandes.",
+      "UPDATE_ERROR": "Impossible de modifier le statut de cette commande.",
+      "RETRY": "Réessayer",
+      "EMPTY": "Aucune commande disponible.",
+      "NUMBER": "N° commande",
+      "CUSTOMER": "Client",
+      "DATE": "Date",
+      "ITEMS": "Articles",
+      "TOTAL": "Total",
+      "STATUS": "Statut",
+      "STATUS_PENDING": "En attente",
+      "STATUS_CONFIRMED": "Confirmée",
+      "STATUS_PROCESSING": "En préparation",
+      "STATUS_SHIPPED": "Expédiée",
+      "STATUS_DELIVERED": "Livrée",
+      "STATUS_CANCELLED": "Annulée"
+    }
+  }
+}

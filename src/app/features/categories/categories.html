@@ -1,0 +1,53 @@
+<section class="categories-section">
+  <div class="categories-container">
+    <div class="categories-header">
+      <h2>{{ 'CATEGORIES.TITLE' | translate }}</h2>
+
+      <p>{{ 'CATEGORIES.SUBTITLE' | translate }}</p>
+    </div>
+
+    <div class="categories-grid">
+      <a routerLink="/shop" [queryParams]="{ category: 'electronics' }" class="category-card">
+        <div class="category-icon electronics">
+          <span>01</span>
+        </div>
+        <h3>{{ 'CATEGORIES.ELECTRONICS' | translate }}</h3>
+      </a>
+
+      <a routerLink="/shop" [queryParams]="{ category: 'home-decor' }" class="category-card">
+        <div class="category-icon home-decor">
+          <span>02</span>
+        </div>
+        <h3>{{ 'CATEGORIES.HOME_DECOR' | translate }}</h3>
+      </a>
+
+      <a routerLink="/shop" [queryParams]="{ category: 'fashion' }" class="category-card">
+        <div class="category-icon fashion">
+          <span>03</span>
+        </div>
+        <h3>{{ 'CATEGORIES.FASHION' | translate }}</h3>
+      </a>
+
+      <a routerLink="/shop" [queryParams]="{ category: 'beauty' }" class="category-card">
+        <div class="category-icon beauty">
+          <span>04</span>
+        </div>
+        <h3>{{ 'CATEGORIES.BEAUTY' | translate }}</h3>
+      </a>
+
+      <a routerLink="/shop" [queryParams]="{ category: 'sport' }" class="category-card">
+        <div class="category-icon sport">
+          <span>05</span>
+        </div>
+        <h3>{{ 'CATEGORIES.SPORT' | translate }}</h3>
+      </a>
+
+      <a routerLink="/shop" [queryParams]="{ category: 'accessories' }" class="category-card">
+        <div class="category-icon accessories">
+          <span>06</span>
+        </div>
+        <h3>{{ 'CATEGORIES.ACCESSORIES' | translate }}</h3>
+      </a>
+    </div>
+  </div>
+</section>

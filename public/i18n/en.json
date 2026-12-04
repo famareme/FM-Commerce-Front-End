@@ -1,0 +1,306 @@
+{
+  "HEADER": {
+    "HOME": "Home",
+    "SHOP": "Shop",
+    "CATEGORIES": "Categories",
+    "PROMOTIONS": "Promotions",
+    "SEARCH_PLACEHOLDER": "Search for a product...",
+    "MY_ACCOUNT": "My account",
+    "CART": "Cart",
+    "SEARCH": "Search",
+    "LOGOUT": "Logout",
+    "REGISTER": "Create an account",
+    "ADMIN": "Administration"
+  },
+
+  "HOME": {
+    "HERO": {
+      "BADGE": "Welcome to your shopping destination",
+      "TITLE": "Everything you love, all in one place.",
+      "DESCRIPTION": "Discover a curated selection of products for everyday living: technology, home, fashion, beauty and much more.",
+      "SHOP_NOW": "Shop now",
+      "EXPLORE": "Explore categories",
+      "TRUST": "A simple, convenient and accessible shopping experience."
+    }
+  },
+
+  "CATEGORIES": {
+    "TITLE": "Explore our categories",
+    "SUBTITLE": "Discover a selection of products for all your needs.",
+    "ELECTRONICS": "Electronics",
+    "HOME_DECOR": "Home & Decor",
+    "FASHION": "Fashion",
+    "BEAUTY": "Beauty",
+    "SPORT": "Sports",
+    "ACCESSORIES": "Accessories"
+  },
+
+  "PRODUCTS": {
+    "TITLE": "Popular products",
+    "SUBTITLE": "Discover a selection of products loved by our customers.",
+    "VIEW_ALL": "View all products",
+    "ADD_TO_CART": "Add to cart",
+    "VIEW_DETAILS": "View details",
+    "FEATURED": "Popular",
+    "OUT_OF_STOCK": "Out of stock",
+
+    "ITEM_1": {
+      "NAME": "Wireless earbuds",
+      "DESCRIPTION": "Wireless earbuds with a charging case."
+    },
+    "ITEM_2": {
+      "NAME": "Decorative lamp",
+      "DESCRIPTION": "Decorative lamp with a modern design."
+    },
+    "ITEM_3": {
+      "NAME": "Modern backpack",
+      "DESCRIPTION": "Modern and practical backpack."
+    },
+    "ITEM_4": {
+      "NAME": "Smartwatch",
+      "DESCRIPTION": "Smartwatch with a modern design."
+    }
+  },
+
+  "PROMOTIONS": {
+    "TITLE": "Our latest offers",
+    "SUBTITLE": "Enjoy our selections and discover our special offers.",
+    "TECH_TITLE": "Technology deals",
+    "TECH_DESCRIPTION": "Explore our offers on earbuds, accessories and connected devices.",
+    "HOME_TITLE": "Home & Decor",
+    "HOME_DESCRIPTION": "Give your home a fresh touch with our curated selections.",
+    "FASHION_TITLE": "Fashion & Accessories",
+    "FASHION_DESCRIPTION": "Discover our fashion selections at great prices.",
+    "DISCOVER": "Discover offers",
+    "BADGE": "Special offer"
+  },
+
+  "STORE_BENEFITS": {
+    "TITLE": "Why shop with us?",
+    "SUBTITLE": "We strive to provide you with a pleasant and reliable shopping experience.",
+    "DELIVERY_TITLE": "Convenient delivery",
+    "DELIVERY_DESCRIPTION": "Receive your orders conveniently, right at your doorstep.",
+    "PAYMENT_TITLE": "Secure payment",
+    "PAYMENT_DESCRIPTION": "Shop with confidence using secure payment methods.",
+    "QUALITY_TITLE": "Curated products",
+    "QUALITY_DESCRIPTION": "Explore a selection of products tailored to your needs.",
+    "SUPPORT_TITLE": "Customer support",
+    "SUPPORT_DESCRIPTION": "We're here to assist you and answer your questions."
+  },
+
+  "NEWSLETTER": {
+    "TITLE": "Stay up to date with our latest news!",
+    "SUBTITLE": "Subscribe to our newsletter to receive updates, tips and exclusive offers.",
+    "EMAIL_PLACEHOLDER": "Your email address",
+    "SUBSCRIBE": "Subscribe",
+    "PRIVACY": "By subscribing, you agree to receive our communications. You can unsubscribe at any time."
+  },
+
+  "FOOTER": {
+    "DESCRIPTION": "Discover a selection of products to simplify and enrich your everyday life.",
+    "NAVIGATION": "Navigation",
+    "HOME": "Home",
+    "SHOP": "Shop",
+    "CATEGORIES": "Categories",
+    "PROMOTIONS": "Promotions",
+    "OUR_CATEGORIES": "Our categories",
+    "ELECTRONICS": "Electronics",
+    "HOME_DECOR": "Home & Decor",
+    "FASHION": "Fashion",
+    "BEAUTY": "Beauty",
+    "SPORT": "Sports",
+    "ACCESSORIES": "Accessories",
+    "CONTACT": "Contact",
+    "CONTACT_TEXT": "Have a question or need assistance? We're here to help.",
+    "FOLLOW_US": "Follow us",
+    "RIGHTS": "All rights reserved.",
+    "PRIVACY": "Privacy policy",
+    "TERMS": "Terms of use"
+  },
+
+  "SHOP": {
+    "TITLE": "Our Store",
+    "SUBTITLE": "Explore our product selection and find exactly what you need.",
+    "SEARCH_PLACEHOLDER": "Search the store...",
+    "ALL_CATEGORIES": "All categories",
+    "FILTERS": "Filters",
+    "CATEGORY": "Category",
+    "SORT_BY": "Sort by",
+    "SORT_FEATURED": "Featured",
+    "SORT_PRICE_ASC": "Price: Low to High",
+    "SORT_PRICE_DESC": "Price: High to Low",
+    "PRODUCT_COUNT": "products",
+    "NO_PRODUCTS": "No products found.",
+    "CLEAR_FILTERS": "Clear filters",
+    "LOADING": "Loading products...",
+    "LOAD_ERROR": "Unable to load products. Check your connection and try again.",
+    "RETRY": "Try again",
+    "IN_STOCK": "In stock",
+    "OUT_OF_STOCK": "Out of stock"
+  },
+
+  "CART": {
+    "TITLE": "My Shopping Cart",
+    "SUBTITLE": "Review the items you would like to purchase.",
+    "ITEMS": "items",
+    "DECREASE": "Decrease quantity",
+    "INCREASE": "Increase quantity",
+    "REMOVE": "Remove",
+    "SUMMARY": "Order Summary",
+    "SUBTOTAL": "Subtotal",
+    "CHECKOUT": "Proceed to Checkout",
+    "CLEAR": "Clear Cart",
+    "EMPTY_TITLE": "Your cart is empty",
+    "EMPTY_MESSAGE": "Explore our products and add your favorite items to your cart.",
+    "CONTINUE_SHOPPING": "Continue Shopping"
+  },
+
+  "CHECKOUT": {
+    "TITLE": "Complete Your Order",
+    "SUBTITLE": "Please enter your contact details and shipping address.",
+    "PERSONAL_INFO": "Personal Information",
+    "FIRST_NAME": "First Name",
+    "LAST_NAME": "Last Name",
+    "EMAIL": "Email Address",
+    "PHONE": "Phone Number",
+    "SHIPPING_INFO": "Shipping Address",
+    "ADDRESS": "Full Address",
+    "CITY": "City",
+    "PROVINCE": "Province",
+    "POSTAL_CODE": "Postal Code",
+    "REQUIRED": "This field is required.",
+    "INVALID_EMAIL": "Please enter a valid email address.",
+    "INVALID_POSTAL_CODE": "Please enter a valid Canadian postal code.",
+    "PLACE_ORDER": "Confirm My Order",
+    "ORDER_SUMMARY": "Order Summary",
+    "QUANTITY": "Quantity",
+    "BACK_TO_CART": "Back to Cart",
+    "SUBMITTING": "Submitting your order...",
+    "ORDER_ERROR": "An error occurred while placing your order. Please check your information and try again.",
+    "SUCCESS_TITLE": "Order confirmed!",
+    "SUCCESS_MESSAGE": "Your order has been successfully placed.",
+    "ORDER_NUMBER": "Order number"
+  },
+
+  "AUTH": {
+    "EMAIL": "Email address",
+    "PASSWORD": "Password",
+    "FIRST_NAME": "First name",
+    "LAST_NAME": "Last name",
+    "REQUIRED": "This field is required.",
+    "INVALID_EMAIL": "Please enter a valid email address.",
+    "PASSWORD_LENGTH": "Password must contain between 8 and 72 characters.",
+    "LOGIN": {
+      "TITLE": "Sign in",
+      "SUBTITLE": "Sign in to your FM-Commerce account.",
+      "SUBMIT": "Sign in",
+      "LOADING": "Signing in...",
+      "ERROR": "Incorrect email address or password.",
+      "NO_ACCOUNT": "Don't have an account yet?",
+      "REGISTER_LINK": "Create an account",
+      "FORGOT_PASSWORD": "Forgot your password?"
+    },
+    "REGISTER": {
+      "TITLE": "Create an account",
+      "SUBTITLE": "Join FM-Commerce and enjoy your shopping experience.",
+      "SUBMIT": "Create my account",
+      "LOADING": "Creating your account...",
+      "ERROR": "Unable to create your account. Check your information or try another email address.",
+      "HAVE_ACCOUNT": "Already have an account?",
+      "LOGIN_LINK": "Sign in"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "Forgot your password?",
+      "SUBTITLE": "Enter your email address to receive a password reset link.",
+      "SUBMIT": "Send reset link",
+      "LOADING": "Sending...",
+      "SUCCESS": "If an account matches this email address, a password reset link will be sent to you.",
+      "ERROR": "An error occurred. Please try again.",
+      "BACK_TO_LOGIN": "Back to sign in"
+    },
+    "RESET_PASSWORD": {
+      "TITLE": "Reset your password",
+      "SUBTITLE": "Choose a new secure password.",
+      "NEW_PASSWORD": "New password",
+      "CONFIRM_PASSWORD": "Confirm new password",
+      "PASSWORD_LENGTH": "Password must contain between 8 and 100 characters.",
+      "PASSWORD_MISMATCH": "The passwords do not match.",
+      "SUBMIT": "Reset my password",
+      "LOADING": "Resetting password...",
+      "SUCCESS": "Your password has been successfully reset. You can now sign in.",
+      "ERROR": "The reset link is invalid or expired. Please request a new link.",
+      "INVALID_LINK": "The reset link is missing or invalid.",
+      "BACK_TO_LOGIN": "Back to sign in"
+    }
+  },
+
+  "ACCOUNT": {
+    "TITLE": "My Account",
+    "SUBTITLE": "Manage your personal information and view your orders.",
+    "PROFILE": {
+      "TITLE": "Personal Information",
+      "LOADING": "Loading your profile...",
+      "ERROR": "Unable to load your profile."
+    },
+    "ORDERS": {
+      "TITLE": "My Order History",
+      "SUBTITLE": "View all your previous orders.",
+      "LOADING": "Loading your orders...",
+      "ERROR": "Unable to load your order history.",
+      "EMPTY_TITLE": "No orders yet",
+      "EMPTY_DESCRIPTION": "You haven't placed an order yet. Explore our store!",
+      "SHOP": "Explore the Store",
+      "ORDER_NUMBER": "Order",
+      "DATE": "Order Date",
+      "TOTAL": "Total Amount",
+      "VIEW_DETAILS": "View Details",
+      "CANCEL": "Cancel order",
+      "CANCELLING": "Cancelling...",
+      "CANCEL_ERROR": "Unable to cancel this order. Please try again."
+    },
+    "STATUS": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "PROCESSING": "Processing",
+      "SHIPPED": "Shipped",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled"
+    },
+    "DETAIL": {
+      "TITLE": "Order Details",
+      "BACK": "Back to My Account",
+      "LOADING": "Loading order details...",
+      "ERROR": "Unable to load this order's details.",
+      "NOT_FOUND": "Order not found.",
+      "ITEMS_TITLE": "Ordered Items",
+      "QUANTITY": "Quantity",
+      "UNIT_PRICE": "Unit Price",
+      "TOTAL": "Order Total",
+      "CUSTOMER_TITLE": "Customer Information",
+      "SHIPPING_TITLE": "Shipping Address"
+    }
+  },
+  "ADMIN": {
+    "ORDERS": {
+      "TITLE": "Order Management",
+      "SUBTITLE": "View and manage all customer orders.",
+      "LOADING": "Loading orders...",
+      "LOAD_ERROR": "Unable to load orders.",
+      "UPDATE_ERROR": "Unable to update this order's status.",
+      "RETRY": "Retry",
+      "EMPTY": "No orders available.",
+      "NUMBER": "Order No.",
+      "CUSTOMER": "Customer",
+      "DATE": "Date",
+      "ITEMS": "Items",
+      "TOTAL": "Total",
+      "STATUS": "Status",
+      "STATUS_PENDING": "Pending",
+      "STATUS_CONFIRMED": "Confirmed",
+      "STATUS_PROCESSING": "Processing",
+      "STATUS_SHIPPED": "Shipped",
+      "STATUS_DELIVERED": "Delivered",
+      "STATUS_CANCELLED": "Cancelled"
+    }
+  }
+}

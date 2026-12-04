@@ -1,0 +1,37 @@
+<section class="hero">
+  <div class="hero-container">
+    <!-- Contenu marketing -->
+    <div class="hero-content">
+      <span class="hero-badge">
+        {{ 'HOME.HERO.BADGE' | translate }}
+      </span>
+
+      <h1>
+        {{ 'HOME.HERO.TITLE' | translate }}
+      </h1>
+
+      <p class="hero-description">
+        {{ 'HOME.HERO.DESCRIPTION' | translate }}
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/shop" class="btn-primary">
+          {{ 'HOME.HERO.SHOP_NOW' | translate }}
+        </a>
+
+        <a routerLink="/categories" class="btn-secondary">
+          {{ 'HOME.HERO.EXPLORE' | translate }}
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <span>{{ 'HOME.HERO.TRUST' | translate }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+<app-categories />
+<app-products />
+<app-promotions />
+<app-store-benefits />
+<app-newsletter />

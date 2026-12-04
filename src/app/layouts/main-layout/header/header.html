@@ -1,0 +1,109 @@
+<header class="site-header">
+  <div class="header-main">
+    <!-- Logo -->
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">FM</span>
+      <span class="brand-name">Commerce</span>
+    </a>
+
+    <!-- Barre de recherche -->
+    <div class="search-container">
+      <input
+        type="search"
+        [placeholder]="'HEADER.SEARCH_PLACEHOLDER' | translate"
+        [attr.aria-label]="'HEADER.SEARCH_PLACEHOLDER' | translate"
+      />
+
+      <button type="button" [attr.aria-label]="'HEADER.SEARCH' | translate">
+        <span class="search-icon">⌕</span>
+      </button>
+    </div>
+
+    <!-- Actions utilisateur -->
+
+    <!-- Actions utilisateur -->
+    <div class="header-actions">
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/account" class="header-action">
+          <span class="action-icon">♙</span>
+          <span>
+            {{ 'HEADER.MY_ACCOUNT' | translate }}
+            @if (userProfile()) {
+              ({{ userProfile() }})
+            }
+          </span>
+        </a>
+
+        <button type="button" class="header-action" (click)="logout()">
+          <span class="action-icon">↪</span>
+          <span>{{ 'HEADER.LOGOUT' | translate }}</span>
+        </button>
+      } @else {
+        <a routerLink="/login" class="header-action">
+          <span class="action-icon">♙</span>
+          <span>{{ 'HEADER.MY_ACCOUNT' | translate }}</span>
+        </a>
+
+        <a routerLink="/register" class="header-action">
+          <span class="action-icon">＋</span>
+          <span>{{ 'HEADER.REGISTER' | translate }}</span>
+        </a>
+      }
+
+      @if (authService.isAdmin()) {
+        <a routerLink="/admin/orders" class="header-action">
+          <span class="action-icon">⚙</span>
+          <span>{{ 'HEADER.ADMIN' | translate }}</span>
+        </a>
+      }
+
+      <a routerLink="/cart" class="header-action cart-action">
+        <span class="action-icon">🛒</span>
+        <span>{{ 'HEADER.CART' | translate }}</span>
+        <span class="cart-count">{{ cartService.totalItems() }}</span>
+      </a>
+    </div>
+
+    <!-- Sélecteur de langue -->
+    <div class="language-switcher" aria-label="Language">
+      <button
+        type="button"
+        [class.active]="language.currentLanguage() === 'fr'"
+        [attr.aria-pressed]="language.currentLanguage() === 'fr'"
+        (click)="changeLanguage('fr')"
+      >
+        FR
+      </button>
+
+      <span>|</span>
+
+      <button
+        type="button"
+        [class.active]="language.currentLanguage() === 'en'"
+        [attr.aria-pressed]="language.currentLanguage() === 'en'"
+        (click)="changeLanguage('en')"
+      >
+        EN
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="main-navigation" aria-label="Navigation principale">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      {{ 'HEADER.HOME' | translate }}
+    </a>
+
+    <a routerLink="/shop" routerLinkActive="active">
+      {{ 'HEADER.SHOP' | translate }}
+    </a>
+
+    <a routerLink="/categories" routerLinkActive="active">
+      {{ 'HEADER.CATEGORIES' | translate }}
+    </a>
+
+    <a routerLink="/promotions" routerLinkActive="active">
+      {{ 'HEADER.PROMOTIONS' | translate }}
+    </a>
+  </nav>
+</header>
