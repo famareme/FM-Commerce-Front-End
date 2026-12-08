@@ -63,30 +63,30 @@ export class ProductService {
     6: '/images/thinkpad-t14.jpg',
     7: '/images/thinkbook-14x.jpg',
     8: '/images/macbook.jpg',
-    9: '/images/smartwatch-2.jpeg',
-    10: '/images/smartwatch.jpeg',
-    11: '/images/audio.jpeg',
+    9: '/images/smartwatch-2.jpg',
+    10: '/images/smartwatch.jpg',
+    11: '/images/audio.jpg',
 
-    12: '/images/lamp.jpeg',
-    13: '/images/vase-design-minimaliste.jpeg',
-    14: '/images/ensemble-coussins-decoratifs.jpeg',
-    15: '/images/ensemble-coussins-decoratifs.jpeg',
+    12: '/images/lamp.jpg',
+    13: '/images/vase-design-minimaliste.jpg',
+    14: '/images/ensemble-coussins-decoratifs.jpg',
+    15: '/images/ensemble-coussins-decoratifs.jpg',
 
-    16: '/images/sac-a-main.jpeg',
-    17: '/images/sneakers-urbaines.jpeg',
-    18: '/images/veste-decontractee.jpeg',
+    16: '/images/sac-a-main.jpg',
+    17: '/images/sneakers-urbaines.jpg',
+    18: '/images/veste-decontractee.jpg',
 
-    19: '/images/coffret-soins-visage.jpeg',
-    20: '/images/creme-hydratante.jpeg',
-    21: '/images/serum-visage.jpeg',
+    19: '/images/coffret-soins-visage.jpg',
+    20: '/images/creme-hydratante.jpg',
+    21: '/images/serum-visage.jpg',
 
-    22: '/images/tapis-yoga.jpeg',
-    23: '/images/halteres-ajustables.jpeg',
-    24: '/images/gourde-sportive.jpeg',
+    22: '/images/tapis-yoga.jpg',
+    23: '/images/halteres-ajustables.jpg',
+    24: '/images/gourde-sportive.jpg',
 
-    25: '/images/accessoires.jpeg',
-    26: '/images/accessoires.jpeg',
-    27: '/images/accessoires.jpeg',
+    25: '/images/accessoires.jpg',
+    26: '/images/accessoires.jpg',
+    27: '/images/accessoires.jpg',
   };
   readonly products = signal<Product[]>([]);
   readonly loading = signal(false);
@@ -109,7 +109,7 @@ export class ProductService {
           page.content.map((product) => ({
             ...product,
             category: this.productCategories[product.id] ?? 'electronics',
-            image: this.productImages[product.id] ?? '/images/accessoires.jpeg',
+            image: this.productImages[product.id] ?? '/images/accessoires.jpg',
             featured: false,
             available: product.active && product.stockQuantity > 0,
           })),

@@ -16,12 +16,12 @@
             [queryParams]="{ category: 'electronics' }"
             class="promotion-button"
           >
-            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+            {{ 'PROMOTIONS.DISCOVER' | translate }} â†’
           </a>
         </div>
 
         <div class="promotion-banner-image">
-          <img src="/images/earbuds.jpeg" alt="Écouteurs sans fil" />
+          <img src="/images/earbuds.jpg" alt="Ã‰couteurs sans fil" />
         </div>
       }
 
@@ -36,12 +36,12 @@
           <p>{{ 'PROMOTIONS.HOME_DESCRIPTION' | translate }}</p>
 
           <a routerLink="/shop" [queryParams]="{ category: 'home-decor' }" class="promotion-button">
-            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+            {{ 'PROMOTIONS.DISCOVER' | translate }} â†’
           </a>
         </div>
 
         <div class="promotion-banner-image">
-          <img src="/images/lamp.jpeg" alt="Lampe décorative" />
+          <img src="/images/lamp.jpg" alt="Lampe dÃ©corative" />
         </div>
       }
 
@@ -56,12 +56,12 @@
           <p>{{ 'PROMOTIONS.FASHION_DESCRIPTION' | translate }}</p>
 
           <a routerLink="/shop" [queryParams]="{ category: 'fashion' }" class="promotion-button">
-            {{ 'PROMOTIONS.DISCOVER' | translate }} →
+            {{ 'PROMOTIONS.DISCOVER' | translate }} â†’
           </a>
         </div>
 
         <div class="promotion-banner-image">
-          <img src="/images/backpack.jpeg" alt="Sac à dos moderne" />
+          <img src="/images/backpack.jpg" alt="Sac Ã  dos moderne" />
         </div>
       }
     </div>
@@ -70,10 +70,10 @@
       <button
         type="button"
         class="carousel-arrow"
-        aria-label="Bannière précédente"
+        aria-label="BanniÃ¨re prÃ©cÃ©dente"
         (click)="previousSlide()"
       >
-        ‹
+        â€¹
       </button>
 
       <div class="carousel-indicators">
@@ -82,7 +82,7 @@
             type="button"
             class="carousel-indicator"
             [class.active]="currentSlide() === slide"
-            [attr.aria-label]="'Afficher la bannière ' + (slide + 1)"
+            [attr.aria-label]="'Afficher la banniÃ¨re ' + (slide + 1)"
             [attr.aria-current]="currentSlide() === slide ? 'true' : null"
             (click)="goToSlide(slide)"
           ></button>
@@ -92,10 +92,10 @@
       <button
         type="button"
         class="carousel-arrow"
-        aria-label="Bannière suivante"
+        aria-label="BanniÃ¨re suivante"
         (click)="nextSlide()"
       >
-        ›
+        â€º
       </button>
     </div>
   </div>
