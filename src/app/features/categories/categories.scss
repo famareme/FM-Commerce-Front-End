@@ -58,6 +58,10 @@
     transform: translateY(-5px);
     border-color: rgba(22, 184, 166, 0.5);
     box-shadow: 0 14px 35px rgba(20, 43, 69, 0.08);
+
+    .category-image img {
+      transform: scale(1.06);
+    }
   }
 
   &:focus-visible {
@@ -73,44 +77,39 @@
   }
 }
 
-.category-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.category-image {
+  position: relative;
   width: 100%;
-  max-width: 180px;
-  aspect-ratio: 1.5 / 1;
+  max-width: 240px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border-radius: 12px;
+  background: #e8f0fa;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
 
   span {
-    color: #142b45;
-    font-size: 30px;
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(20, 43, 69, 0.85);
+    color: #ffffff;
+    font-size: 15px;
     font-weight: 700;
-    opacity: 0.75;
-  }
-
-  &.electronics {
-    background: #e8f0fa;
-  }
-
-  &.home-decor {
-    background: #f5eee6;
-  }
-
-  &.fashion {
-    background: #f5eaf0;
-  }
-
-  &.beauty {
-    background: #f8edf0;
-  }
-
-  &.sport {
-    background: #e8f4ed;
-  }
-
-  &.accessories {
-    background: #e9f3f4;
+    backdrop-filter: blur(6px);
   }
 }
 
@@ -142,11 +141,16 @@
     }
   }
 
-  .category-icon {
-    max-width: 150px;
+  .category-image {
+    max-width: 100%;
+    aspect-ratio: 1.2 / 1;
 
     span {
-      font-size: 25px;
+      bottom: 8px;
+      left: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
     }
   }
 }

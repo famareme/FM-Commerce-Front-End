@@ -2,48 +2,53 @@
   <div class="categories-container">
     <div class="categories-header">
       <h2>{{ 'CATEGORIES.TITLE' | translate }}</h2>
-
       <p>{{ 'CATEGORIES.SUBTITLE' | translate }}</p>
     </div>
 
     <div class="categories-grid">
       <a routerLink="/shop" [queryParams]="{ category: 'electronics' }" class="category-card">
-        <div class="category-icon electronics">
+        <div class="category-image electronics">
+          <img src="/images/categories/electronics.jpeg" alt="Electronics" />
           <span>01</span>
         </div>
         <h3>{{ 'CATEGORIES.ELECTRONICS' | translate }}</h3>
       </a>
 
       <a routerLink="/shop" [queryParams]="{ category: 'home-decor' }" class="category-card">
-        <div class="category-icon home-decor">
+        <div class="category-image home-decor">
+          <img src="/images/categories/home-decor.jpeg" alt="Home decor" />
           <span>02</span>
         </div>
         <h3>{{ 'CATEGORIES.HOME_DECOR' | translate }}</h3>
       </a>
 
       <a routerLink="/shop" [queryParams]="{ category: 'fashion' }" class="category-card">
-        <div class="category-icon fashion">
+        <div class="category-image fashion">
+          <img src="/images/categories/fashion.jpeg" alt="Fashion" />
           <span>03</span>
         </div>
         <h3>{{ 'CATEGORIES.FASHION' | translate }}</h3>
       </a>
 
       <a routerLink="/shop" [queryParams]="{ category: 'beauty' }" class="category-card">
-        <div class="category-icon beauty">
+        <div class="category-image beauty">
+          <img src="/images/categories/beauty.jpeg" alt="Beauty" />
           <span>04</span>
         </div>
         <h3>{{ 'CATEGORIES.BEAUTY' | translate }}</h3>
       </a>
 
       <a routerLink="/shop" [queryParams]="{ category: 'sport' }" class="category-card">
-        <div class="category-icon sport">
+        <div class="category-image sport">
+          <img src="/images/categories/sport.jpeg" alt="Sport" />
           <span>05</span>
         </div>
         <h3>{{ 'CATEGORIES.SPORT' | translate }}</h3>
       </a>
 
       <a routerLink="/shop" [queryParams]="{ category: 'accessories' }" class="category-card">
-        <div class="category-icon accessories">
+        <div class="category-image accessories">
+          <img src="/images/categories/accessories.jpeg" alt="Accessories" />
           <span>06</span>
         </div>
         <h3>{{ 'CATEGORIES.ACCESSORIES' | translate }}</h3>

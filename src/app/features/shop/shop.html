@@ -52,7 +52,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'all'"
-                (click)="selectedCategory.set('all')"
+                (click)="selectCategory('all')"
               >
                 {{ 'SHOP.ALL_CATEGORIES' | translate }}
               </button>
@@ -62,7 +62,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'electronics'"
-                (click)="selectedCategory.set('electronics')"
+                (click)="selectCategory('electronics')"
               >
                 {{ 'CATEGORIES.ELECTRONICS' | translate }}
               </button>
@@ -72,7 +72,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'home-decor'"
-                (click)="selectedCategory.set('home-decor')"
+                (click)="selectCategory('home-decor')"
               >
                 {{ 'CATEGORIES.HOME_DECOR' | translate }}
               </button>
@@ -82,7 +82,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'fashion'"
-                (click)="selectedCategory.set('fashion')"
+                (click)="selectCategory('fashion')"
               >
                 {{ 'CATEGORIES.FASHION' | translate }}
               </button>
@@ -92,7 +92,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'beauty'"
-                (click)="selectedCategory.set('beauty')"
+                (click)="selectCategory('beauty')"
               >
                 {{ 'CATEGORIES.BEAUTY' | translate }}
               </button>
@@ -102,7 +102,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'sport'"
-                (click)="selectedCategory.set('sport')"
+                (click)="selectCategory('sport')"
               >
                 {{ 'CATEGORIES.SPORT' | translate }}
               </button>
@@ -112,7 +112,7 @@
               <button
                 type="button"
                 [class.active]="selectedCategory() === 'accessories'"
-                (click)="selectedCategory.set('accessories')"
+                (click)="selectCategory('accessories')"
               >
                 {{ 'CATEGORIES.ACCESSORIES' | translate }}
               </button>

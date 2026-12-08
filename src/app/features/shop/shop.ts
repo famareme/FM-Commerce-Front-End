@@ -1,4 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ProductService } from '../../core/services/product';
@@ -24,7 +25,40 @@ export class Shop implements OnInit {
 
   readonly searchTerm = signal('');
   readonly sortOption = signal('featured');
-  readonly selectedCategory = signal('all');
+  private readonly categoryStorageKey = 'fm-commerce-category';
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
+  private readonly validCategories = [
+    'all',
+    'electronics',
+    'home-decor',
+    'fashion',
+    'beauty',
+    'sport',
+    'accessories',
+  ];
+
+  readonly selectedCategory = signal(this.getSavedCategory());
+
+  private getSavedCategory(): string {
+    const savedCategory =
+      typeof localStorage !== 'undefined' ? localStorage.getItem(this.categoryStorageKey) : null;
+
+    return savedCategory && this.validCategories.includes(savedCategory) ? savedCategory : 'all';
+  }
+
+  selectCategory(category: string): void {
+    if (!this.validCategories.includes(category)) {
+      return;
+    }
+
+    this.selectedCategory.set(category);
+
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(this.categoryStorageKey, category);
+    }
+  }
 
   readonly filteredProducts = computed(() => {
     // Recalculate when the selected language changes.
@@ -69,7 +103,7 @@ export class Shop implements OnInit {
   clearFilters(): void {
     this.searchTerm.set('');
     this.sortOption.set('featured');
-    this.selectedCategory.set('all');
+    this.selectCategory('all');
   }
 
   retryProducts(): void {
@@ -81,6 +115,12 @@ export class Shop implements OnInit {
   }
 
   ngOnInit(): void {
+    const category = this.route.snapshot.queryParamMap.get('category');
+
+    if (category) {
+      this.selectCategory(category);
+    }
+
     this.productService.loadProducts();
   }
 }
