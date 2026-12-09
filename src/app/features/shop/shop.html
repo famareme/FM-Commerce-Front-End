@@ -177,6 +177,10 @@
                     </p>
                   }
 
+                  <button type="button" class="view-details" (click)="openProductDetails(product)">
+                    {{ 'PRODUCTS.VIEW_DETAILS' | translate }}
+                  </button>
+
                   <button
                     type="button"
                     class="add-to-cart"
@@ -197,4 +201,103 @@
       </div>
     </div>
   </div>
+
+  /* Détails du produit en modal */
+  @if (selectedProduct(); as product) {
+    <div class="product-modal-overlay">
+      <button
+        type="button"
+        class="product-modal-backdrop"
+        [attr.aria-label]="'SHOP.CLOSE' | translate"
+        (click)="closeProductDetails()"
+      ></button>
+
+      <section
+        class="product-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-details-title"
+      >
+        <button
+          type="button"
+          class="product-modal-close"
+          [attr.aria-label]="'SHOP.CLOSE' | translate"
+          (click)="closeProductDetails()"
+        >
+          &times;
+        </button>
+
+        <div class="product-modal-image">
+          <img [src]="product.image" [alt]="product.name | translate" />
+        </div>
+
+        <div class="product-modal-content">
+          <h2 id="product-details-title">
+            {{ product.name | translate }}
+          </h2>
+
+          <p class="product-modal-category">
+            {{ 'CATEGORIES.' + product.category.replace('-', '_').toUpperCase() | translate }}
+          </p>
+
+          <div class="product-modal-description">
+            <h3>{{ 'SHOP.DESCRIPTION' | translate }}</h3>
+            <p>{{ product.description | translate }}</p>
+          </div>
+
+          <div class="product-modal-price">
+            <span>{{ 'SHOP.PRICE' | translate }}</span>
+            <strong>{{ product.price | number: '1.2-2' }} $</strong>
+          </div>
+
+          <div class="product-modal-stock">
+            @if (remainingStock() > 0) {
+              <p class="stock-status in-stock">
+                {{ 'SHOP.IN_STOCK' | translate }} ({{ remainingStock() }})
+              </p>
+            } @else {
+              <p class="stock-status out-of-stock">
+                {{ 'SHOP.OUT_OF_STOCK' | translate }}
+              </p>
+            }
+          </div>
+
+          <div class="product-modal-quantity">
+            <span>{{ 'SHOP.QUANTITY' | translate }}</span>
+
+            <div class="quantity-controls">
+              <button
+                type="button"
+                [disabled]="selectedQuantity() <= 1"
+                (click)="decreaseSelectedQuantity()"
+                aria-label="Diminuer la quantité"
+              >
+                &minus;
+              </button>
+
+              <span>{{ selectedQuantity() }}</span>
+
+              <button
+                type="button"
+                [disabled]="selectedQuantity() >= remainingStock()"
+                (click)="increaseSelectedQuantity()"
+                aria-label="Augmenter la quantité"
+              >
+                &plus;
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="add-to-cart modal-add-to-cart"
+            [disabled]="remainingStock() <= 0 || selectedQuantity() < 1"
+            (click)="addSelectedProductToCart()"
+          >
+            {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+          </button>
+        </div>
+      </section>
+    </div>
+  }
 </section>

@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, HostListener, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -22,6 +22,21 @@ export class Shop implements OnInit {
   readonly products = this.productService.products;
   readonly loading = this.productService.loading;
   readonly error = this.productService.error;
+
+  readonly selectedProduct = signal<Product | null>(null);
+  readonly selectedQuantity = signal(1);
+
+  readonly remainingStock = computed(() => {
+    const product = this.selectedProduct();
+
+    if (!product) {
+      return 0;
+    }
+
+    const cartItem = this.cartService.items().find((item) => item.product.id === product.id);
+
+    return Math.max(0, product.stockQuantity - (cartItem?.quantity ?? 0));
+  });
 
   readonly searchTerm = signal('');
   readonly sortOption = signal('featured');
@@ -112,6 +127,44 @@ export class Shop implements OnInit {
 
   addToCart(product: Product): void {
     this.cartService.addToCart(product);
+  }
+
+  openProductDetails(product: Product): void {
+    this.selectedProduct.set(product);
+    this.selectedQuantity.set(this.remainingStock() > 0 ? 1 : 0);
+  }
+
+  closeProductDetails(): void {
+    this.selectedProduct.set(null);
+    this.selectedQuantity.set(1);
+  }
+
+  decreaseSelectedQuantity(): void {
+    this.selectedQuantity.update((quantity) => Math.max(1, quantity - 1));
+  }
+
+  increaseSelectedQuantity(): void {
+    this.selectedQuantity.update((quantity) => Math.min(this.remainingStock(), quantity + 1));
+  }
+
+  addSelectedProductToCart(): void {
+    const product = this.selectedProduct();
+    const quantity = this.selectedQuantity();
+
+    if (!product || quantity < 1 || quantity > this.remainingStock()) {
+      return;
+    }
+
+    for (let i = 0; i < quantity; i++) {
+      this.cartService.addToCart(product);
+    }
+
+    this.closeProductDetails();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    this.closeProductDetails();
   }
 
   ngOnInit(): void {

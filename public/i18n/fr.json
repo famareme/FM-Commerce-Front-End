@@ -135,6 +135,11 @@
     "LOAD_ERROR": "Impossible de charger les produits. Vérifiez votre connexion et réessayez.",
     "RETRY": "Réessayer",
     "IN_STOCK": "En stock",
+    "DETAILS_TITLE": "Détails du produit",
+    "DESCRIPTION": "Description",
+    "PRICE": "Prix",
+    "QUANTITY": "Quantité",
+    "CLOSE": "Fermer",
     "OUT_OF_STOCK": "Rupture de stock"
   },
   "CART": {

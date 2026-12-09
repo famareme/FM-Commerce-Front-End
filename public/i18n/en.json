@@ -136,6 +136,11 @@
     "LOAD_ERROR": "Unable to load products. Check your connection and try again.",
     "RETRY": "Try again",
     "IN_STOCK": "In stock",
+    "DETAILS_TITLE": "Product details",
+    "DESCRIPTION": "Description",
+    "PRICE": "Price",
+    "QUANTITY": "Quantity",
+    "CLOSE": "Close",
     "OUT_OF_STOCK": "Out of stock"
   },
 
