@@ -1,0 +1,25 @@
+<section class="payment-section">
+  <div class="payment-container">
+    <div class="payment-cancel">
+      @if (loading()) {
+        <h1>Vérification de l'annulation...</h1>
+        <p>Nous vérifions le statut de votre paiement auprès de Stripe.</p>
+      } @else if (cancelled()) {
+        <h1>Paiement annulé</h1>
+        <p>
+          Votre paiement n'a pas été effectué. Votre commande a été annulée et votre panier est
+          conservé.
+        </p>
+      } @else if (error()) {
+        <h1>Annulation à vérifier</h1>
+        <p>
+          Nous n'avons pas pu confirmer l'annulation du paiement. Si vous avez déjà effectué le
+          paiement, votre commande sera mise à jour automatiquement.
+        </p>
+      }
+
+      <a routerLink="/cart">Retourner au panier</a>
+      <a routerLink="/shop">Continuer mes achats</a>
+    </div>
+  </div>
+</section>

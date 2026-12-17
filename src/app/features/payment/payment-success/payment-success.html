@@ -1,0 +1,26 @@
+<section class="payment-section">
+  <div class="payment-container">
+    @if (loading()) {
+      <div class="payment-message" role="status">
+        <h1>Vérification du paiement</h1>
+        <p>Nous vérifions la confirmation de votre paiement. Veuillez patienter...</p>
+      </div>
+    } @else if (confirmed()) {
+      <div class="payment-success" role="status">
+        <h1>Paiement confirmé !</h1>
+        <p>Votre commande a été payée avec succès.</p>
+        <a routerLink="/account">Consulter mes commandes</a>
+      </div>
+    } @else if (error()) {
+      <div class="payment-error" role="alert">
+        <h1>Confirmation non disponible</h1>
+        <p>
+          Nous ne pouvons pas encore confirmer votre paiement. Consultez votre compte ou réessayez
+          dans quelques instants.
+        </p>
+        <a routerLink="/account">Consulter mes commandes</a>
+        <a routerLink="/shop">Retour à la boutique</a>
+      </div>
+    }
+  </div>
+</section>

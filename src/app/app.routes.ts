@@ -12,6 +12,8 @@ import { adminGuard } from './core/guards/admin-guard';
 import { Orders } from './features/admin/orders/orders';
 import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
 import { ResetPassword } from './features/auth/reset-password/reset-password';
+import { PaymentSuccess } from './features/payment/payment-success/payment-success';
+import { PaymentCancel } from './features/payment/payment-cancel/payment-cancel';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil' },
@@ -52,6 +54,16 @@ export const routes: Routes = [
     component: Orders,
     canActivate: [adminGuard],
     title: 'Gestion des commandes',
+  },
+  {
+    path: 'payment/success',
+    component: PaymentSuccess,
+    title: 'Paiement confirmé',
+  },
+  {
+    path: 'payment/cancel',
+    component: PaymentCancel,
+    title: 'Paiement annulé',
   },
   { path: '**', redirectTo: '' },
 ];

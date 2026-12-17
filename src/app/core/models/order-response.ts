@@ -9,10 +9,12 @@ export interface OrderItemResponse {
   subtotal: number;
 }
 
+export type DeliveryMethod = 'DELIVERY' | 'PICKUP';
 export interface OrderResponse {
   id: number;
   orderDate: string;
   status: OrderStatus;
+  deliveryMethod: DeliveryMethod;
   totalAmount: number;
   firstName: string;
   lastName: string;

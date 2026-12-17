@@ -7,9 +7,17 @@
     </header>
 
     <!-- Customer profile -->
+
+    <!-- Customer profile -->
     <section class="account-card profile-card">
       <div class="card-heading">
         <h2>{{ 'ACCOUNT.PROFILE.TITLE' | translate }}</h2>
+
+        @if (profile() && !editingProfile()) {
+          <button type="button" class="edit-profile-button" (click)="openEditProfile()">
+            {{ 'ACCOUNT.PROFILE.EDIT' | translate }}
+          </button>
+        }
       </div>
 
       @if (loadingProfile()) {
@@ -17,16 +25,130 @@
       } @else if (profileError()) {
         <p class="error-message">{{ 'ACCOUNT.PROFILE.ERROR' | translate }}</p>
       } @else if (profile(); as user) {
-        <div class="profile-details">
-          <div class="profile-avatar">
-            {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
-          </div>
+        @if (editingProfile()) {
+          <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+            <div class="profile-form-grid">
+              <div class="form-field">
+                <label for="firstName">{{ 'ACCOUNT.PROFILE.FIRST_NAME' | translate }}</label>
+                <input id="firstName" type="text" formControlName="firstName" />
+                @if (
+                  profileForm.controls.firstName.touched && profileForm.controls.firstName.invalid
+                ) {
+                  <small class="error-message">{{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}</small>
+                }
+              </div>
 
-          <div class="profile-info">
-            <h3>{{ user.firstName }} {{ user.lastName }}</h3>
-            <p>{{ user.email }}</p>
+              <div class="form-field">
+                <label for="lastName">{{ 'ACCOUNT.PROFILE.LAST_NAME' | translate }}</label>
+                <input id="lastName" type="text" formControlName="lastName" />
+                @if (
+                  profileForm.controls.lastName.touched && profileForm.controls.lastName.invalid
+                ) {
+                  <small class="error-message">{{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="email">{{ 'ACCOUNT.PROFILE.EMAIL' | translate }}</label>
+                <input id="email" type="email" [value]="user.email" disabled />
+              </div>
+
+              <div class="form-field">
+                <label for="phone">{{ 'ACCOUNT.PROFILE.PHONE' | translate }}</label>
+                <input id="phone" type="tel" formControlName="phone" />
+              </div>
+
+              <div class="form-field full-width">
+                <label for="address">{{ 'ACCOUNT.PROFILE.ADDRESS' | translate }}</label>
+                <input id="address" type="text" formControlName="address" />
+                @if (profileForm.controls.address.touched && profileForm.controls.address.invalid) {
+                  <small class="error-message">{{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="city">{{ 'ACCOUNT.PROFILE.CITY' | translate }}</label>
+                <input id="city" type="text" formControlName="city" />
+                @if (profileForm.controls.city.touched && profileForm.controls.city.invalid) {
+                  <small class="error-message">{{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="province">{{ 'ACCOUNT.PROFILE.PROVINCE' | translate }}</label>
+                <input id="province" type="text" formControlName="province" />
+                @if (
+                  profileForm.controls.province.touched && profileForm.controls.province.invalid
+                ) {
+                  <small class="error-message">{{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}</small>
+                }
+              </div>
+
+              <div class="form-field">
+                <label for="postalCode">{{ 'ACCOUNT.PROFILE.POSTAL_CODE' | translate }}</label>
+                <input id="postalCode" type="text" formControlName="postalCode" />
+                @if (
+                  profileForm.controls.postalCode.touched && profileForm.controls.postalCode.invalid
+                ) {
+                  <small class="error-message">
+                    @if (profileForm.controls.postalCode.hasError('required')) {
+                      {{ 'ACCOUNT.PROFILE.REQUIRED' | translate }}
+                    } @else {
+                      {{ 'ACCOUNT.PROFILE.INVALID_POSTAL_CODE' | translate }}
+                    }
+                  </small>
+                }
+              </div>
+            </div>
+
+            @if (profileUpdateError()) {
+              <p class="error-message">{{ 'ACCOUNT.PROFILE.UPDATE_ERROR' | translate }}</p>
+            }
+
+            <div class="profile-form-actions">
+              <button type="submit" class="save-profile-button" [disabled]="savingProfile()">
+                @if (savingProfile()) {
+                  {{ 'ACCOUNT.PROFILE.SAVING' | translate }}
+                } @else {
+                  {{ 'ACCOUNT.PROFILE.SAVE' | translate }}
+                }
+              </button>
+
+              <button
+                type="button"
+                class="cancel-edit-button"
+                [disabled]="savingProfile()"
+                (click)="cancelEditProfile()"
+              >
+                {{ 'ACCOUNT.PROFILE.CANCEL' | translate }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="profile-details">
+            <div class="profile-avatar">
+              {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+            </div>
+
+            <div class="profile-info">
+              <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+              <p>{{ user.email }}</p>
+              @if (user.phone) {
+                <p>{{ user.phone }}</p>
+              }
+              @if (user.address) {
+                <p>{{ user.address }}</p>
+              }
+              @if (user.city || user.province || user.postalCode) {
+                <p>{{ user.city }}, {{ user.province }} {{ user.postalCode }}</p>
+              }
+            </div>
           </div>
-        </div>
+        }
+
+        @if (profileUpdateSuccess()) {
+          <p class="success-message">{{ 'ACCOUNT.PROFILE.SUCCESS' | translate }}</p>
+        }
       }
     </section>
 
@@ -100,6 +222,16 @@
                           : 'symbol-narrow'
                           : '1.2-2'
                           : (language.currentLanguage() === 'fr' ? 'fr-CA' : 'en-CA')
+                    }}
+                  </strong>
+                </div>
+                <div>
+                  <span>{{ 'ACCOUNT.ORDERS.DELIVERY_METHOD' | translate }}</span>
+                  <strong>
+                    {{
+                      'ACCOUNT.ORDERS.' +
+                        (order.deliveryMethod === 'DELIVERY' ? 'HOME_DELIVERY' : 'STORE_PICKUP')
+                        | translate
                     }}
                   </strong>
                 </div>

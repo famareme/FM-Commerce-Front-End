@@ -5,19 +5,7 @@
       <p>{{ 'CHECKOUT.SUBTITLE' | translate }}</p>
     </header>
 
-    @if (orderSuccess()) {
-      <div class="checkout-success" role="status">
-        <h2>{{ 'CHECKOUT.SUCCESS_TITLE' | translate }}</h2>
-        <p>{{ 'CHECKOUT.SUCCESS_MESSAGE' | translate }}</p>
-        <p>
-          {{ 'CHECKOUT.ORDER_NUMBER' | translate }} :
-          <strong>{{ orderNumber() }}</strong>
-        </p>
-        <a routerLink="/shop">
-          {{ 'CART.CONTINUE_SHOPPING' | translate }}
-        </a>
-      </div>
-    } @else if (cartService.items().length > 0) {
+    @if (cartService.items().length > 0) {
       <div class="checkout-content">
         <form
           class="checkout-form"
@@ -74,55 +62,90 @@
           </section>
 
           <section class="form-section">
-            <h2>{{ 'CHECKOUT.SHIPPING_INFO' | translate }}</h2>
+            <h2>{{ 'ACCOUNT.ORDERS.DELIVERY_METHOD' | translate }}</h2>
 
             <div class="form-grid">
               <div class="form-field full-width">
-                <label for="address">{{ 'CHECKOUT.ADDRESS' | translate }}</label>
-                <input id="address" type="text" formControlName="address" />
-                @if (
-                  checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid
-                ) {
-                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
-                }
-              </div>
+                <label>
+                  <input
+                    type="radio"
+                    formControlName="deliveryMethod"
+                    value="DELIVERY"
+                    (change)="onDeliveryMethodChange('DELIVERY')"
+                  />
+                  {{ 'ACCOUNT.ORDERS.HOME_DELIVERY' | translate }}
+                </label>
 
-              <div class="form-field">
-                <label for="city">{{ 'CHECKOUT.CITY' | translate }}</label>
-                <input id="city" type="text" formControlName="city" />
-                @if (checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid) {
-                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
-                }
-              </div>
-
-              <div class="form-field">
-                <label for="province">{{ 'CHECKOUT.PROVINCE' | translate }}</label>
-                <input id="province" type="text" formControlName="province" />
-                @if (
-                  checkoutForm.controls.province.touched && checkoutForm.controls.province.invalid
-                ) {
-                  <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
-                }
-              </div>
-
-              <div class="form-field">
-                <label for="postalCode">{{ 'CHECKOUT.POSTAL_CODE' | translate }}</label>
-                <input id="postalCode" type="text" formControlName="postalCode" />
-                @if (
-                  checkoutForm.controls.postalCode.touched &&
-                  checkoutForm.controls.postalCode.invalid
-                ) {
-                  <small>
-                    @if (checkoutForm.controls.postalCode.hasError('required')) {
-                      {{ 'CHECKOUT.REQUIRED' | translate }}
-                    } @else {
-                      {{ 'CHECKOUT.INVALID_POSTAL_CODE' | translate }}
-                    }
-                  </small>
-                }
+                <label>
+                  <input
+                    type="radio"
+                    formControlName="deliveryMethod"
+                    value="PICKUP"
+                    (change)="onDeliveryMethodChange('PICKUP')"
+                  />
+                  {{ 'ACCOUNT.ORDERS.STORE_PICKUP' | translate }}
+                </label>
               </div>
             </div>
           </section>
+
+          @if (checkoutForm.controls.deliveryMethod.value === 'DELIVERY') {
+            <section class="form-section">
+              <h2>{{ 'CHECKOUT.SHIPPING_INFO' | translate }}</h2>
+
+              <div class="form-grid">
+                <div class="form-field full-width">
+                  <label for="address">{{ 'CHECKOUT.ADDRESS' | translate }}</label>
+                  <input id="address" type="text" formControlName="address" />
+                  @if (
+                    checkoutForm.controls.address.touched && checkoutForm.controls.address.invalid
+                  ) {
+                    <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                  }
+                </div>
+
+                <div class="form-field">
+                  <label for="city">{{ 'CHECKOUT.CITY' | translate }}</label>
+                  <input id="city" type="text" formControlName="city" />
+                  @if (checkoutForm.controls.city.touched && checkoutForm.controls.city.invalid) {
+                    <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                  }
+                </div>
+
+                <div class="form-field">
+                  <label for="province">{{ 'CHECKOUT.PROVINCE' | translate }}</label>
+                  <input id="province" type="text" formControlName="province" />
+                  @if (
+                    checkoutForm.controls.province.touched && checkoutForm.controls.province.invalid
+                  ) {
+                    <small>{{ 'CHECKOUT.REQUIRED' | translate }}</small>
+                  }
+                </div>
+
+                <div class="form-field">
+                  <label for="postalCode">{{ 'CHECKOUT.POSTAL_CODE' | translate }}</label>
+                  <input id="postalCode" type="text" formControlName="postalCode" />
+                  @if (
+                    checkoutForm.controls.postalCode.touched &&
+                    checkoutForm.controls.postalCode.invalid
+                  ) {
+                    <small>
+                      @if (checkoutForm.controls.postalCode.hasError('required')) {
+                        {{ 'CHECKOUT.REQUIRED' | translate }}
+                      } @else {
+                        {{ 'CHECKOUT.INVALID_POSTAL_CODE' | translate }}
+                      }
+                    </small>
+                  }
+                </div>
+              </div>
+            </section>
+          } @else {
+            <section class="form-section">
+              <h2>{{ 'ACCOUNT.ORDERS.STORE_PICKUP' | translate }}</h2>
+              <p>{{ 'ACCOUNT.DETAIL.PICKUP_INFO' | translate }}</p>
+            </section>
+          }
 
           @if (error()) {
             <p class="checkout-error" role="alert">

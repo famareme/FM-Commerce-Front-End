@@ -245,7 +245,23 @@
     "PROFILE": {
       "TITLE": "Personal Information",
       "LOADING": "Loading your profile...",
-      "ERROR": "Unable to load your profile."
+      "ERROR": "Unable to load your profile.",
+      "EDIT": "Edit my profile",
+      "SAVE": "Save",
+      "CANCEL": "Cancel",
+      "SAVING": "Saving...",
+      "SUCCESS": "Your profile has been updated successfully.",
+      "UPDATE_ERROR": "Unable to update your profile. Please try again.",
+      "FIRST_NAME": "First name",
+      "LAST_NAME": "Last name",
+      "EMAIL": "Email address",
+      "PHONE": "Phone",
+      "ADDRESS": "Address",
+      "CITY": "City",
+      "PROVINCE": "Province",
+      "POSTAL_CODE": "Postal code",
+      "REQUIRED": "This field is required.",
+      "INVALID_POSTAL_CODE": "Please enter a valid Canadian postal code."
     },
     "ORDERS": {
       "TITLE": "My Order History",
@@ -258,6 +274,9 @@
       "ORDER_NUMBER": "Order",
       "DATE": "Order Date",
       "TOTAL": "Total Amount",
+      "DELIVERY_METHOD": "Delivery method",
+      "HOME_DELIVERY": "Home delivery",
+      "STORE_PICKUP": "Store pickup",
       "VIEW_DETAILS": "View Details",
       "CANCEL": "Cancel order",
       "CANCELLING": "Cancelling...",
@@ -282,7 +301,8 @@
       "UNIT_PRICE": "Unit Price",
       "TOTAL": "Order Total",
       "CUSTOMER_TITLE": "Customer Information",
-      "SHIPPING_TITLE": "Shipping Address"
+      "SHIPPING_TITLE": "Shipping Address",
+      "PICKUP_INFO": "Your order will be available for in-store pickup. You will receive a confirmation when your order is ready."
     }
   },
   "ADMIN": {

@@ -243,7 +243,23 @@
     "PROFILE": {
       "TITLE": "Mes informations personnelles",
       "LOADING": "Chargement de votre profil...",
-      "ERROR": "Impossible de charger votre profil."
+      "ERROR": "Impossible de charger votre profil.",
+      "EDIT": "Modifier mon profil",
+      "SAVE": "Enregistrer",
+      "CANCEL": "Annuler",
+      "SAVING": "Enregistrement en cours...",
+      "SUCCESS": "Votre profil a été mis à jour avec succès.",
+      "UPDATE_ERROR": "Impossible de mettre à jour votre profil. Veuillez réessayer.",
+      "FIRST_NAME": "Prénom",
+      "LAST_NAME": "Nom",
+      "EMAIL": "Adresse e-mail",
+      "PHONE": "Téléphone",
+      "ADDRESS": "Adresse",
+      "CITY": "Ville",
+      "PROVINCE": "Province",
+      "POSTAL_CODE": "Code postal",
+      "REQUIRED": "Ce champ est obligatoire.",
+      "INVALID_POSTAL_CODE": "Veuillez saisir un code postal canadien valide."
     },
     "ORDERS": {
       "TITLE": "Historique de mes commandes",
@@ -256,6 +272,9 @@
       "ORDER_NUMBER": "Commande",
       "DATE": "Date de commande",
       "TOTAL": "Montant total",
+      "DELIVERY_METHOD": "Mode de réception",
+      "HOME_DELIVERY": "Livraison à domicile",
+      "STORE_PICKUP": "Retrait en magasin",
       "VIEW_DETAILS": "Voir les détails",
       "CANCEL": "Annuler la commande",
       "CANCELLING": "Annulation en cours...",
@@ -280,7 +299,8 @@
       "UNIT_PRICE": "Prix unitaire",
       "TOTAL": "Total de la commande",
       "CUSTOMER_TITLE": "Informations du client",
-      "SHIPPING_TITLE": "Adresse de livraison"
+      "SHIPPING_TITLE": "Adresse de livraison",
+      "PICKUP_INFO": "Votre commande sera disponible pour retrait en magasin. Vous recevrez une confirmation lorsque votre commande sera prête."
     }
   },
   "ADMIN": {

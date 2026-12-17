@@ -5,7 +5,8 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CartService } from '../../core/services/cart';
 import { OrderService } from '../../core/services/order';
-import type { OrderRequest } from '../../core/models/order-request';
+import type { OrderRequest, DeliveryMethod } from '../../core/models/order-request';
+import { User } from '../../core/services/user';
 
 @Component({
   imports: [DecimalPipe, RouterLink, ReactiveFormsModule, TranslatePipe],
@@ -21,14 +22,14 @@ export class Checkout {
 
   protected readonly loading = signal(false);
   protected readonly error = signal(false);
-  protected readonly orderSuccess = signal(false);
-  protected readonly orderNumber = signal<number | null>(null);
+  private readonly userService = inject(User);
 
   protected readonly checkoutForm = this.fb.nonNullable.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.required],
+    deliveryMethod: ['DELIVERY' as DeliveryMethod, Validators.required],
     address: ['', Validators.required],
     city: ['', Validators.required],
     province: ['', Validators.required],
@@ -37,6 +38,47 @@ export class Checkout {
       [Validators.required, Validators.pattern(/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/)],
     ],
   });
+
+  protected onDeliveryMethodChange(method: DeliveryMethod): void {
+    const addressFields = [
+      this.checkoutForm.controls.address,
+      this.checkoutForm.controls.city,
+      this.checkoutForm.controls.province,
+      this.checkoutForm.controls.postalCode,
+    ];
+
+    addressFields.forEach((control) => {
+      if (method === 'DELIVERY') {
+        control.setValidators(
+          control === this.checkoutForm.controls.postalCode
+            ? [Validators.required, Validators.pattern(/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/)]
+            : Validators.required,
+        );
+      } else {
+        control.clearValidators();
+        control.setValue('');
+      }
+
+      control.updateValueAndValidity();
+    });
+  }
+
+  constructor() {
+    this.userService.getMyProfile().subscribe({
+      next: (profile) => {
+        this.checkoutForm.patchValue({
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          email: profile.email,
+          phone: profile.phone ?? '',
+          address: profile.address ?? '',
+          city: profile.city ?? '',
+          province: profile.province ?? '',
+          postalCode: profile.postalCode ?? '',
+        });
+      },
+    });
+  }
 
   protected submitOrder(): void {
     if (this.checkoutForm.invalid || this.loading()) {
@@ -59,12 +101,10 @@ export class Checkout {
       })),
     };
 
-    this.orderService.createOrder(request).subscribe({
+    this.orderService.createCheckout(request).subscribe({
       next: (response) => {
-        this.loading.set(false);
-        this.orderNumber.set(response.id);
-        this.orderSuccess.set(true);
-        this.cartService.clearCart();
+        sessionStorage.setItem('fm-commerce-pending-order-id', String(response.orderId));
+        window.location.href = response.checkoutUrl;
       },
       error: () => {
         this.loading.set(false);

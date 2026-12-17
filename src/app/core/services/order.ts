@@ -5,6 +5,7 @@ import type { OrderRequest } from '../models/order-request';
 import type { OrderResponse } from '../models/order-response';
 import type { OrderStatus } from '../models/order-response';
 import { environment } from '../../../environments/environment';
+import type { CheckoutResponse } from '../models/checkout-response';
 
 @Service()
 export class OrderService {
@@ -15,8 +16,20 @@ export class OrderService {
     return this.http.post<OrderResponse>(this.apiUrl, request);
   }
 
+  createCheckout(request: OrderRequest): Observable<CheckoutResponse> {
+    return this.http.post<CheckoutResponse>(`${environment.apiUrl}/payments/checkout`, request);
+  }
+
   getMyOrders(): Observable<OrderResponse[]> {
     return this.http.get<OrderResponse[]>(this.apiUrl);
+  }
+
+  getPaymentOrderStatus(orderId: number): Observable<OrderResponse> {
+    return this.http.get<OrderResponse>(`${environment.apiUrl}/payments/orders/${orderId}/status`);
+  }
+
+  cancelStripePayment(orderId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/payments/orders/${orderId}/cancel`, {});
   }
 
   getAllOrders(): Observable<OrderResponse[]> {

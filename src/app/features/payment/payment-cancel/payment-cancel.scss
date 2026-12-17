@@ -1,0 +1,43 @@
+.payment-section {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.payment-container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.payment-cancel {
+  padding: 2.5rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(20 43 69 / 8%);
+}
+
+.payment-cancel h1 {
+  color: #142b45;
+}
+
+.payment-cancel p {
+  line-height: 1.6;
+}
+
+.payment-container a {
+  display: inline-block;
+  margin: 1rem 0.5rem 0;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  background: #142b45;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.payment-container a:hover {
+  background: #16b8a7;
+}

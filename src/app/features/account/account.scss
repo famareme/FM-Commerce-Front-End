@@ -325,3 +325,136 @@
     cursor: not-allowed;
   }
 }
+
+
+/* Profile editing */
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.edit-profile-button,
+.save-profile-button,
+.cancel-edit-button {
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.edit-profile-button,
+.save-profile-button {
+  border: 1px solid #142b45;
+  background: #142b45;
+  color: #fff;
+}
+
+.edit-profile-button:hover,
+.save-profile-button:hover:not(:disabled) {
+  background: #1d3d5e;
+}
+
+.cancel-edit-button {
+  border: 1px solid #d5dce5;
+  background: #fff;
+  color: #142b45;
+}
+
+.cancel-edit-button:hover:not(:disabled) {
+  background: #f1f4f8;
+}
+
+.save-profile-button:disabled,
+.cancel-edit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-form {
+  margin-top: 24px;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: #142b45;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #142b45;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input:focus {
+  border-color: #16b8a6;
+  box-shadow: 0 0 0 3px rgb(22 184 166 / 12%);
+}
+
+.form-field input:disabled {
+  background: #f1f4f8;
+  color: #687789;
+  cursor: not-allowed;
+}
+
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.success-message {
+  margin-top: 16px;
+  color: #13856f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field.full-width {
+    grid-column: auto;
+  }
+
+  .profile-form-actions {
+    flex-direction: column;
+  }
+
+  .profile-form-actions button {
+    width: 100%;
+  }
+}
+
